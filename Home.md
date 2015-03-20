@@ -16,11 +16,11 @@ doTRoute.js isn't meant to be fancy or all encompassing.  It's for when you have
 Now there can be more (or less) to it than that.  There's a exit function called on the previous route before you enter the new one.  Your controller can also respond to JavaScript actions on the page.  You can embed references to your controllers directly in your templates.  You also can have a route rending a template without a controller, or even a route that just redirects to another hash.  But this flow is a good starting point in understanding what's going on.
 
 From here, consult the different docs:
-- Application - The main object
-- Templates - Pages you'd like to display with placeholders for data as much logic as JavaScript natively provides.
-- Partials - Bits of pages that you use over and over, like headers, footer, tab display, retro issues of Cat Fancy. 
-- Routes - How your app translates hash urls into doin' stuff. 
-- Controllers - A means of bundling related functionality in application areas. 
+- [Application](https://github.com/gaf3/dotroute/wiki/Application) - The main object
+- [Templates](https://github.com/gaf3/dotroute/wiki/Templates) - Pages you'd like to display with placeholders for data as much logic as JavaScript natively provides.
+- [Partials](https://github.com/gaf3/dotroute/wiki/Partials) - Bits of pages that you use over and over, like headers, footer, tab display, retro issues of Cat Fancy. 
+- [Routes](https://github.com/gaf3/dotroute/wiki/Routes) - How your app translates hash urls into doin' stuff. 
+- [Controllers](https://github.com/gaf3/dotroute/wiki/Controllers) - A means of bundling related functionality in application areas, i.e. robot overloads commanding the stock market. 
 
 I also plan to work on a cookbook of common needs and solutions.  Feel free to message me with your needs. 
 
@@ -38,7 +38,7 @@ I've been working with Ember.js and Angular.js and realized at the core, my goal
 
 ### Explicit/Implicit
 
-Not a sligh against Ember.js and Angular.js specifically, I've found many frameworks do a lot of automagic under the hood.  While this pattern is great for getting simple applications up and running quickly, it often makes complex applications harder, especially if the framework's core philosophy didn't anticipate what your application is trying to do. 
+Not a slight against Ember.js and Angular.js specifically, I've found many frameworks do a lot of automagic under the hood.  While this pattern is great for getting simple applications up and running quickly, it often makes complex applications harder, especially if the framework's core philosophy didn't anticipate what your application is trying to do. 
 
 I prefer to write more code if it's easier to read and understand, else you're merely trading initial dev time (fixed cost) later maintenance time (variable cost), and that just doens't add up.
 
