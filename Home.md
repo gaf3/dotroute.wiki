@@ -20,7 +20,7 @@ From here, consult the different docs:
 - [Templates](https://github.com/gaf3/dotroute/wiki/Templates) - Pages you'd like to display with placeholders for data as much logic as JavaScript natively provides.
 - [Partials](https://github.com/gaf3/dotroute/wiki/Partials) - Bits of pages that you use over and over, like headers, footer, tab display, retro issues of Cat Fancy. 
 - [Routes](https://github.com/gaf3/dotroute/wiki/Routes) - How your app translates hash urls into doin' stuff. 
-- [Controllers](https://github.com/gaf3/dotroute/wiki/Controllers) - A means of bundling related functionality in application areas, i.e. robot overloads commanding the stock market. 
+- [Controllers](https://github.com/gaf3/dotroute/wiki/Controllers) - A means of bundling related functionality in areas. 
 
 I also plan to work on a cookbook of common needs and solutions.  Feel free to message me with your needs. 
 
@@ -29,6 +29,10 @@ I also plan to work on a cookbook of common needs and solutions.  Feel free to m
 Included are some suggested naming conventions.  These are just suggestions based on what's worked well so far (keep in mind, at the time of this writing the framework is 4 days old).  The framework doesn't depend on any sort of naming convention for automagic or anything.
 
 Along those lines, please feel free to suggest any changes.  Not a JavaScript expert in any sense. 
+
+# Reference
+
+Make sure you check out [doT.js](http://olado.github.io/doT/index.html) for how to do templating.
 
 # Reasons for Creating
 

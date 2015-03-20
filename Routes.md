@@ -1,6 +1,6 @@
 # Routes
 
-# Object
+## Object
 
 Maps a hash pattern to actions.
 
@@ -29,9 +29,9 @@ Maps a hash pattern to actions.
 - enter - Function called with entering the route.  Can be anonymous or part of its controller.
 - exit - Function called with exiting the route.  Can be anonymous or part of its controller. 
 
-## route(name,path,template,controller,enter,exit)
+## Application.route(name,path,template,controller,enter,exit)
 
-Registers and wires up a route in the app
+Registers and wires up a route in your app
 - name - What to reference the route by in the app.
 - path - How to match to the route (see Route above for more)
 - template - Optional template to use.  Can be a template function or the name of a template registered in the app.
@@ -40,21 +40,35 @@ Registers and wires up a route in the app
 - exit - Function to call when the route is exited.  Can be a function or the name of a function in the route's control. If no function is specified, an empty anonymous function will be generated and assigned.
 Returns the created route object. This usually isn't needed as routes are typically referenced by name. 
 
-Suggestion: name similar to the path. For example if your path is "/stores/{id}/update/", you should call the route "stores/update".  This makes code fairly clear as to your intent.
+## Suggestions
+
+Do name similar to the path. For example if your path is "/stores/{id}/update/", you should call the route "stores/update".  This makes code fairly clear as to your intent.
+
+## Examples
 
 ```javascript
 MyApp = new DoTRoute.Application();
 
 MyApp.template("Simple","What's up?");
 MyApp.route("base","/","Simple");
-
-// Navigating to #/ (or blank) shows "What's up?"
-
-MyApp.template("Where","I'm at {{=this.application.current.path.place}}.");
-MyApp.route("where","/where/{place}","Where");
-
-// Navigating to #/place/Home shows "I'm at Home."
 ```
 
-See doT.template() for more.
+Navigating to #/ (or blank) shows "What's up?"
 
+```javascript
+MyApp.template("Where","I'm at {{=this.application.current.path.place}}.");
+MyApp.route("where/at","/where/at/{place}","Where");
+```
+
+Navigating to #/where/at/Home shows "I'm at Home."
+
+```javascript
+MyApp.route("location","/location/{at}",null,null,function() {
+  alert("Switching it up!");
+  this.application.go("where/at",this.application.current.path.at);
+});
+```
+
+Navigating to #/location/Work pops up "Switcing it up!" and then shows "I'm at Work."
+
+For routing with controllers, check out the [Controllers](https://github.com/gaf3/dotroute/wiki/Controllers) section.
