@@ -74,7 +74,7 @@ See [Partials](https://github.com/gaf3/dotroute/wiki/Partials) for usage.
 
 Compiles and registers a template, which takes data and formats for web pages. 
 
-See [Tempaltes](https://github.com/gaf3/dotroute/wiki/Templates) for usage.
+See [Templates](https://github.com/gaf3/dotroute/wiki/Templates) for usage.
 
 ## controller(name,base,actions)
 
