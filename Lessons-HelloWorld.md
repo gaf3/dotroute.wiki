@@ -2,6 +2,10 @@
 
 In this lesson, we'll create a basic app to understand the skeleton of doTRoute.js. 
 
+## Goal
+
+We're creating an app called "My Application" and storing everything to a directory called myapp.  We're putting JavaScript files in myapp/js, we'll have a one page centered around index.html, and we'll keep our app itself in one file in myapp/js.  You don't always have to do it this way, and for larger apps you'll want to separate things, but that's what I'm going with here. 
+
 ### But I don't want to write code!
 
 Oh fine, skip all the coding parts and go here: (http://gaf3.github.io/dotroute/tutorials/hello-world)[http://gaf3.github.io/dotroute/tutorials/hello-world] for the Test section on. You can type in all the console commands I mention from there and see the haps. 
