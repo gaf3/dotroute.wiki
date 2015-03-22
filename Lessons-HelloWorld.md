@@ -92,7 +92,7 @@ MyApp.templates.Home.toString()
 ```
 in the console you should see what your function actually looks like.
 
-Now there were two other arguments you didn't set, custom and data, but we'll go over those later.  Let's figure out what happened with the route. 
+Now there were two other arguments you didn't set, custom and data, but we'll go over those later.  For now, let's figure out what happened with the route. 
 
 ```javascript
 MyApp.route("home","/","Home");
@@ -100,21 +100,21 @@ MyApp.route("home","/","Home");
 
 This created and registered a route named "home" (name argument) which will try to match "/" (path argument) and grabbed the "Home" template for rendering. The purpose of a route is to take browser URL's hash (The stuff after and including the #) and do something.  
 
-In doTRoute.js, a route maps a path "/" to actions, like rendering a template "Home".  Now registered, other aspects can reference the route by name as it's tied to.  Go head and type
+In doTRoute.js, a route maps a path to actions, like mapping "/" to rendering the template "Home".  Now registered, other aspects can reference the route by name as it's tied to.  Go ahead and type
 ```javascript
 MyApp.routes["home"]
 ```
 in the console you should see your route (you'll see in later lessons why we use this notation instead).  
 
-The application also added this to to the routes list MyApp.routing.  The list is maintained so that the application will checki route's path in the same order you added them, keeping things predictable.  Type
+The application also added the route's name to to the list MyApp.routing.  The list is maintained so that the application will check routes' paths in the same order you added them, keeping things predictable.  Type
 ```javascript
 MyApp.routing
 ```
 in the console to see the list of route names. 
 
-Also, that path argument wasn't merely left as is.  It was broken down into more manageable chunks.  First this front "/" was trimmed off.  Then it was split the remaining "/".  Since we didn't put anything about parameters or regexes (more later), it created a patterns for an exact much of, well. nothing.  Just type in the console 
+Also, that path argument wasn't merely left as is.  It was broken down into more manageable chunks and stored in your route's patterns attribute.  First the front "/" was trimmed off.  Then it was split the remaining "/".  Since we didn't put anything about parameters or regexes (more later), it created a patterns for an exact much of, well. nothing.  Just type in the console 
 ```javascript
-MyApp.routes["home"].patterns = [{exact: ""}]
+MyApp.routes["home"].patterns
 ```
 to see what I mean.
 
@@ -124,7 +124,9 @@ So with all the pieces in place, we can go over what your application did for ya
 
 ### Application
 
-When the page loaded, your application's router() function was called. Oh btw, that function isn't in the docs because you'll never call it directly.  The purpose of the router is to look at the hash and determine which way the code should go, which route it should take.  It did this by first calling match(), another function not in the docs.  That took the hash, assumed "#/" if blank, and then promptly trimmed off the "#/" and split it up by "/" and assigned that [""] array to the MyApp.current.paths variable.  Check it out in the console if you want.
+When the page loaded, your application's router() function was called. Oh btw, that function isn't in the docs because you'll never call it directly.  The purpose of the router is to look at the hash and determine which way the code should go, which route it should take.  
+
+It did this by first calling match(), another function not in the docs.  That took the hash, assumed "#/" if blank, and then promptly trimmed off the front "#/" (ya, that seems silly now) and split it up by "/" and assigned that [""] array to the MyApp.current.paths variable.  Check it out in the console if you want.
 ```javascript
 MyApp.current.paths
 ```
@@ -135,7 +137,13 @@ MyApp.current.route
 ```
 to see. Once set, the application called our "home" route's enter function. 
 
-Wait a second, we didn't specify an enter function.  Yep, this is the wee bit of automagic in doTRoute.js. Here's what happened when we created the route, retcon flashback style.  With no enter argument, an anonymous function that calls the application's render function was assigned to that route's enter attribute.  So when our home route was entered, the application just rendered that route's template (the render function uses the current route's template if none is specified).  Also, an empty anonymous function was assigned to the route's exit attribute.  This is so we can exit the route and have a callback waiting for us.  Check them out in the console:
+Wait a second, we didn't specify an enter function.  Yep, this is the wee bit of automagic in doTRoute.js. Here's what happened when we created the route, retcon flashback style.  
+
+With no enter argument, an anonymous function that calls the application's render function was assigned to that route's enter attribute.  So when our home route was entered, the application just rendered that route's template (the render function uses the current route's template if none is specified).  
+
+Also, an empty anonymous function was assigned to the route's exit attribute.  This is so we can exit the route and have a callback waiting for us.  
+
+Check them out in the console:
 ```javascript
 MyApp.routes["home"].enter.toString()
 MyApp.routes["home"].exit.toString()
