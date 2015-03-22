@@ -8,7 +8,7 @@ We're creating an app called "My Application" and storing everything to a direct
 
 ### But I don't want to write code!
 
-Oh fine, skip all the coding parts and go here: (http://gaf3.github.io/dotroute/tutorials/hello-world)[http://gaf3.github.io/dotroute/tutorials/hello-world] for the Test section on. You can type in all the console commands I mention from there and see the haps. 
+Oh fine, skip all the coding parts and go here: [Hello World](http://gaf3.github.io/dotroute/tutorials/hello-world) for the Test section on. You can type in all the console commands I mention from there and see the haps. 
 
 ## Codin'
 

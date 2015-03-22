@@ -1,6 +1,6 @@
 # Getting Started
 
-This shows you how to create a basic doTRoute.js app.  It assumes you have some experience with JavaScript and includes everything you need to get started.  You shold have something like FireBug for FireFox or know how to right click in Chrome and inspect element, get to the console etc.  These aren't necessary persay, but they'll help in understanding how the guts work. 
+This shows you how to create a basic doTRoute.js apps.  It assumes you have some experience with JavaScript and includes everything you need to get started.  You shold have something like FireBug for FireFox or know how to right click in Chrome and inspect element, get to the console etc.  These aren't necessary persay, but they'll help in understanding how the guts work. 
 
 ## Lessons
 
