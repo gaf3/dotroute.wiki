@@ -72,9 +72,11 @@ Including your code caused it to run. So let's go over that.
 MyApp = new DoTRoute.Application();
 ```
 
-This created an application object.  Since you sent no arguments (which would have been target, pane, and wait), those undefineds defaulted to the body tag (target) of the current window (pane).  That's where your app going to render templates by default, in the body tag of the current window. 
+This created an application object.  Since you sent no arguments (which would have been target, pane, and wait), those undefineds defaulted to the body tag (target) of the current window (pane).  That's where your app going to render templates by default: in the body tag of the current window. 
 
-Since no wait argument was sent, the app is going to immediately start listening to changes on that window's hash.  So every time that hash changes, your app is going to say "I DID SOMETHING!".
+Ya, so that means you can do different tags (actually jQuery search expressions) and in different windows.  In fact, the unit tests don't bother with mocking or anything.  They just open new windows and test in an alternate reality, where cats and dogs are friends. 
+
+Back in this reality, since no wait argument was sent, the app is going to immediately start listening to changes on that window's hash.  So every time that hash changes, your app is going to say "I DID SOMETHING!".
 
 ```javascript
 MyApp.template("Home","Hello, world!");
