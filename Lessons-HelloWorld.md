@@ -155,6 +155,8 @@ MyApp.routes["home"].controller
 ```
 We don't need no stinkin' controller!  But we will in a later lesson. 
 
-Once the application render function was called, it called MyApp.current.route.template() and produced "Hello, world!".  That HTML was then sent to $(MyApp.target,MyApp.pane.document).html(<right in here>) and our body tag back in index.html now says "Hello, world!".
+Once the application render function was called, it called MyApp.current.route.template() and produced "Hello, world!".  That HTML was then sent to the MyApp.target's html() in the MyApp.pane window, and our body tag back in index.html now says "Hello, world!".
 
-Feel free to compare it to the one I made at (http://gaf3.github.io/dotroute/tutorials/hello-world)[http://gaf3.github.io/dotroute/tutorials/hello-world] if you haven't already.
+Feel free to compare it to the one I made at [Hello World](http://gaf3.github.io/dotroute/tutorials/hello-world) if you haven't already.
+
+So now you can say "Hello, world! I'm a dotTRoute.js developer!". 
