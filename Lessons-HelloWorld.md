@@ -139,7 +139,7 @@ to see. Once set, the application called our "home" route's enter function.
 
 Wait a second, we didn't specify an enter function.  Yep, this is the wee bit of automagic in doTRoute.js. Here's what happened when we created the route, retcon flashback style.  
 
-With no enter argument, an anonymous function that calls the application's render function was assigned to that route's enter attribute.  So when our home route was entered, the application just rendered that route's template (the render function uses the current route's template if none is specified).  
+With no enter argument, an anonymous function that calls the application's render function was assigned to that route's enter attribute.    
 
 Also, an empty anonymous function was assigned to the route's exit attribute.  This is so we can exit the route and have a callback waiting for us.  
 
