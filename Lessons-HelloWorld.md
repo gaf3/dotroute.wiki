@@ -52,7 +52,7 @@ Now create a file myapp/index.html:
 
 ### Test
 
-Now open the file index.html and you should see "Hello, world!".
+Now open the file index.html in a browser and you should see "Hello, world!".
 
 ## WHAT DID YOU DO!?!?!?
 
@@ -72,13 +72,17 @@ Including your code caused it to run. So let's go over that.
 MyApp = new DoTRoute.Application();
 ```
 
-This created an application object.  Since you sent no arguments (which would have been target, pane, and wait), those undefineds defaulted to the body tag (target) of the current window (pane) which is where it's going to render templates and the app is going to immediately start listening to changes on that window's hash (wait).
+This created an application object.  Since you sent no arguments (which would have been target, pane, and wait), those undefineds defaulted to the body tag (target) of the current window (pane) which is where it's going to render templates. Since no wait argument was sent, the app is going to immediately start listening to changes on that window's hash.
 
 ```javascript
 MyApp.template("Home","Hello, world!");
 ```
 
-This compiled and registered the template code "Hello, world!" (which is the text argument) to a template named "Home" (the name argument).  The purpose of a template is to take in some data (or none in this case) merge with a design, and output some HTML.  In doTRoute.js, a compiled template is just a function that takes in an object and spits out the HTML rendered using that object, straight up from doT.js.  Registering just means it can be referenced by name in other aspects of your app.  Your app does this by assigning that compiled function to MyApp.templates.Home.  Open up FireBug or whatever and type 
+This compiled and registered the template code "Hello, world!" (which is the text argument) to a template named "Home" (the name argument).  The purpose of a template is to take in some data (or none in this case) merge with a design, and output some HTML.  
+
+In doTRoute.js, a compiled template is just a function that takes in an object and spits out the HTML rendered using that object, straight up from doT.js.  
+
+Registering just means it can be referenced by name in other aspects of your app.  Your app does this by assigning that compiled function to MyApp.templates.Home.  Open up FireBug or whatever and type 
 ```javascript
 MyApp.templates.Home.toString()
 ```
@@ -90,11 +94,15 @@ Now there were two other arguments you didn't set, custom and data, but we'll go
 MyApp.route("home","/","Home");
 ```
 
-This created and registered a route named "home" (name argument) which will try to match "/" (path argument) and grabbed the "Home" template for rendering. The purpose of a route is to take browser URL's hash (The stuff after and including the #) and do something.  In doTRoute.js, a route maps a path "/" to actions, like rendering a template "Home".  Now registered, other aspects can reference the route by name as it's tied to.  Go head and type
+This created and registered a route named "home" (name argument) which will try to match "/" (path argument) and grabbed the "Home" template for rendering. The purpose of a route is to take browser URL's hash (The stuff after and including the #) and do something.  
+
+In doTRoute.js, a route maps a path "/" to actions, like rendering a template "Home".  Now registered, other aspects can reference the route by name as it's tied to.  Go head and type
 ```javascript
 MyApp.routes["home"]
 ```
-in the console you should see your route (you'll see in later lessons why we use this notation instead).  The application also added this to to the routes list MyApp.routing.  The list is maintained so that the application will checki route's path in the same order you added them, keeping things predictable.  Type
+in the console you should see your route (you'll see in later lessons why we use this notation instead).  
+
+The application also added this to to the routes list MyApp.routing.  The list is maintained so that the application will checki route's path in the same order you added them, keeping things predictable.  Type
 ```javascript
 MyApp.routing
 ```
