@@ -119,7 +119,7 @@ MyApp.link("specific",5);
 MyApp.link("specific","fun");
 // Returns "#/this/fun" but should it throw an exception instead?
 
-MyApp.route("full",/that/{:^\\d+$}/{:^\\w+$:i}/");
+MyApp.route("full","/that/{:^\\d+$}/{:^\\w+$:i}/");
 MyApp.link("full",5,"edit");
 // Returns "#/that/5/edit/"
 
@@ -194,7 +194,7 @@ MyApp.go("specific",5);
 MyApp.go("specific","fun");
 // Throws DoTRoute.Exception("Unable to route: #/this/fun")
 
-MyApp.route("full",/that/{id:^\\d+$}/{:^\\w+$:i}/");
+MyApp.route("full","/that/{id:^\\d+$}/{:^\\w+$:i}/");
 MyApp.go("full",5,"edit");
 // Jumps to full with MyApp.current.path.id = 5 and MyApp.current.paths = ["that","5","edit"]
 
@@ -219,7 +219,7 @@ But you can do interesting things with templates.  Say you're at "#/specific/7" 
 Here's the template:
 
 ```html
-<button OnClick="MyApp.go("full",{{=MyApp.current.path.id}},"edit")">Edit Full #{{=MyApp.current.path.id}}</button>
+<button OnClick="MyApp.go('full',{{=MyApp.current.path.id}},'edit')">Edit Full #{{=MyApp.current.path.id}}</button>
 ```
 
 Which'll generate (because this is actually a template):
