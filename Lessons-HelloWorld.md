@@ -72,7 +72,9 @@ Including your code caused it to run. So let's go over that.
 MyApp = new DoTRoute.Application();
 ```
 
-This created an application object.  Since you sent no arguments (which would have been target, pane, and wait), those undefineds defaulted to the body tag (target) of the current window (pane) which is where it's going to render templates. Since no wait argument was sent, the app is going to immediately start listening to changes on that window's hash.
+This created an application object.  Since you sent no arguments (which would have been target, pane, and wait), those undefineds defaulted to the body tag (target) of the current window (pane).  That's where your app going to render templates by default, in the body tag of the current window. 
+
+Since no wait argument was sent, the app is going to immediately start listening to changes on that window's hash.  So every time that hash changes, your app is going to say "I DID SOMETHING!".
 
 ```javascript
 MyApp.template("Home","Hello, world!");
