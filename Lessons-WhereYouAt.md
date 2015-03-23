@@ -1,4 +1,4 @@
-# Lesson One - Hello World
+# Lesson Two - Where You At
 
 In this lesson, we'll go over route parameters and route functions. 
 
