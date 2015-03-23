@@ -8,7 +8,7 @@ We're creating an app called "My Application" and storing everything to a direct
 
 ### But I don't want to write code!
 
-Oh fine, skip all the coding parts and go here: [Hello World](http://gaf3.github.io/dotroute/tutorials/hello-world) for the Test section on. You can type in all the console commands I mention from there and see the haps. 
+Oh fine, skip all the coding parts and go here: [Hello World](http://gaf3.github.io/dotroute/lessons/hello-world) for the Test section on. You can type in all the console commands I mention from there and see the haps. 
 
 ## Codin'
 
@@ -157,6 +157,6 @@ We don't need no stinkin' controller!  But we will in a later lesson.
 
 Once the application render function was called, it called MyApp.current.route.template() and produced "Hello, world!".  That HTML was then sent to the MyApp.target's html() in the MyApp.pane window, and our body tag back in index.html now says "Hello, world!".
 
-Feel free to compare it to the one I made at [Hello World](http://gaf3.github.io/dotroute/tutorials/hello-world) if you haven't already.
+Feel free to compare it to the one I made at [Hello World](http://gaf3.github.io/dotroute/lessons/hello-world) if you haven't already.
 
 Well congrats to you. Now you can say "Hello, world! I'm a dotTRoute.js developer!". 
