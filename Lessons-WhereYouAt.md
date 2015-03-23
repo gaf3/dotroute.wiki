@@ -51,7 +51,9 @@ MyApp.templates.Where.toString()
 
 It's just taking exactly what we put in and creating a string with it.  This is the power of doT.js.  It's simple, efficient, and let's us do whatever we what. 
 
-In this case, we're using the MyApp.current.path object.  Since this is regular ass JavaScript and our MyApp is in the global name space, we can just access it in our template.  Now how that place attribute was set is from the route.
+In this case, we're using the MyApp.current.path object.  Since this is regular ass JavaScript and our MyApp is in the global name space, we can just access it in our template as MyApp.current.path.place.  
+
+Now how that place attribute was set is from the route.
 
 ```javascript
 MyApp.route("where","/where/{place}","Where");
@@ -63,13 +65,13 @@ This registers a route as we did before, but the path is different.  Putting a n
 MyApp.routes["where"].patterns
 ```
 
-There you go, we need an exact path of "where" for the first object and then we have no requirements for the second, just a parameter to store to. 
+There you go. We need an exact path of "where" for the first object and then we have no requirements for the second, just a parameter to store to. 
 
 That's why all we have to say in our template is MyApp.current.path.place and we get the place pararmeter in the current path. 
 
 ### Another Location
 
-Now throw #/location/Work/ at the end of index.html.  You should see a pop ip say "Switching it up!" and then "I'm at Home".  If you notice, the URL changed too. 
+Now throw #/location/Work/ at the end of index.html.  You should see a pop up say "Switching it up!" and then "I'm at Work".  If you notice, the URL changed too. 
 
 There's a little more going on than before.  Let's break down the route. 
 
@@ -88,13 +90,15 @@ Pulling it all together, when we created the route, we gave it an enter function
 
 #### MyApp vs. this.application
 
-If you notice, in our template we referenced our app as "MyApp" but it our enter function we referenced it as "this.application".  Honestly, my reasoning is murky.  All routes and controllers reigstered through an app know who their app is, so might as well use it.  In a render function, however, this.application or this.current won't work.  So since we're force to use MyApp in templates, there's reasoning to use it in routes in controllers. 
+If you notice, in our template we referenced our app as "MyApp" but it our enter function we referenced it as "this.application".  Honestly, my reasoning is murky.  All routes and controllers reigstered through an app know who their app is, so might as well use it for this.application.  In a render function, however, this.application or this.current won't work.  So since we're force to use MyApp in templates, for consistency we might went to use it routes in controllers. 
 
-I decided against that, though not strongly, because the more you can use this.application, the more portable code will be.  It's easier to reuse without switching all the MyApp's.  Is that the best decision?  Not sure.  
+I decided against that, though not strongly, because the more you can use this.application, the more portable code will be.  It's easier to reuse without switching all the MyApp's.  Is that the best decision?  Not sure.  My feelings were the template logic should often be simple and only call on the app in few specific cases.  Whereas with routes and controllers, the app's going to be referenced a lot.  We'll see.
 
-Another way it is to be consistent in your development (across multiple apps) and always use MyApp or application as the application variable. And that's totally up to you.  I'm not saying you have to do it one way or another.  Just what's made sense so far for me. 
+Another way it is to be consistent in your development (across multiple apps) and always use MyApp or application as the application variable. 
 
 You could also always send the application as part of the it object, like it.application.  I'm open to ideas.  Whatever's cleanest and easiest is fine with me.
+
+These alternatives are totally up to you.  I'm not saying you have to do it one way or another.  Just what's made sense so far for me
 
 Ok, that's it so far.  YOu now understand route parameters and functions!
 
