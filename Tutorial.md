@@ -7,5 +7,6 @@ This shows you how to create a basic doTRoute.js apps.  It assumes you have some
 I'm breaking things down into lessons so that you have good stopping points at which you can verify what you're doing.  For each lesson, there's an actual app on the main site, so you can check your work and see if you missed a step.  The other reason I'm dong this is to make sure I haven't made any mistakes in the code, long duck, etc. 
 
 Here they are:
-- [Hello World](Lessons-HelloWorld)
-- [Where You At](Lessons-WhereYouAt)
+- [Hello World](Lesson-01-HelloWorld)
+- [Where You At](Lesson-02-WhereYouAt)
+- [In And Out](Lesson-03-InAndOut)
