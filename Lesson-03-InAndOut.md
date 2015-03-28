@@ -70,9 +70,9 @@ Now open the file index.html in a browser and you should still see "Hello, world
 
 Now add #/south/.  You should see "Top Stuff" with "I came in through the front door" and all the door links at the bottom.
 
-Clicking "#/north", you should see "Top Stuff" with "I came in through the back door" and still all the door links at the bottom.
+Changing to "#/north", you should see "Top Stuff" with "I came in through the back door" and still all the door links at the bottom.
 
-Clicking anything from "#/north" you should see a pop up "Make sure you check the back door." before switching.
+Changing to from "#/north" you should see a pop up "Make sure you check the back door." before switching.
 
 Lot going on here.  Let's go over it bit by bit. 
 
