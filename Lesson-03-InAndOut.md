@@ -152,7 +152,7 @@ MyApp.controller("Doors",null,{
 
 Like the other similar functions, this registers a controller and stores it to our application's controllers object.  Controllers in doTRoute.js bundle related functionality around a common set of data (read "model" if you want).  You could probably write an app using only route enter/exit functions, but using controllers makes things easier to understand. 
 
-The first argument is the name you want to reference the controller by.  Checking out our app's controllers object in the console:
+The first argument is the name you want to reference the controller by.  Check out our app's controllers object in the console to see:
 
 ```javascript
 MyApp.controllers.Doors
@@ -170,13 +170,13 @@ MyApp.route("north","/north/","Complex","Doors","back","check");
 MyApp.route("east","/east/","Complex","Doors","side");
 ```
 
-With the fourth argument "Doors" for all these, we're saying use the Doors controller with these routes.  This is mainly used as shorthand for enter and exit functions for the route.  Note:
+With the fourth argument "Doors" for all these, we're saying use the Doors controller with these routes.  This is used as shorthand for specifying the enter and exit functions for the route.  Note:
 
 ```javascript
 MyApp.route("south","/south/","Complex","Doors","front");
 ```
 
-Unlike a past example where we sent an anonymous function for a route enter function, we're telling our app where to find the function to use, specifically the front function on the Doors controller. 
+Instead of sending an anonymous function for a route enter function, we're telling our app to use the front function on the Doors controller.  Nothing amazing, just line up the names for what you want. 
 
 Similarlly:
 
