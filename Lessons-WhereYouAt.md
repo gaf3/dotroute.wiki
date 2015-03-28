@@ -98,8 +98,10 @@ Another way it is to be consistent in your development (across multiple apps) an
 
 You could also always send the application as part of the it object, like it.application.  I'm open to ideas.  Whatever's cleanest and easiest is fine with me.
 
-These alternatives are totally up to you.  I'm not saying you have to do it one way or another.  Just what's made sense so far for me
+These alternatives are totally up to you.  I'm not saying you have to do it one way or another.  Just what's made sense so far for me.
 
-Ok, that's it so far.  YOu now understand route parameters and functions!
+## Conclusion
+
+Ok, that's it so far for this lesson.  You now understand route parameters and functions!
 
 Feel free to compare it to the one I made at [Where You At](http://gaf3.github.io/dotroute/lessons/where-you-at) if you haven't already.

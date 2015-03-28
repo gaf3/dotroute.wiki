@@ -159,4 +159,6 @@ Once the application render function was called, it called MyApp.current.route.t
 
 Feel free to compare it to the one I made at [Hello World](http://gaf3.github.io/dotroute/lessons/hello-world) if you haven't already.
 
+## Conclusion
+
 Well congrats to you. Now you can say "Hello, world! I'm a dotTRoute.js developer!". 
