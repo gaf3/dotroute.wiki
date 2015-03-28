@@ -18,7 +18,7 @@ See the <a href="http://gaf3.github.io/dotroute/">main site</a> for more on reas
 Now there can be more (or less) to it than that.  But this flow is a good starting point in understanding what's going on.
 
 From here, consult the different docs:
-- [Tutorial](https://github.com/gaf3/dotroute/wiki/Tutorials) - Start here if you're new to doTRoute.js.  The other docs are basically reference. 
+- [Tutorial](https://github.com/gaf3/dotroute/wiki/Tutorial) - Start here if you're new to doTRoute.js.  The other docs are basically reference. 
 - [Application](https://github.com/gaf3/dotroute/wiki/Application) - The main object
 - [Templates](https://github.com/gaf3/dotroute/wiki/Templates) - Pages you'd like to display with placeholders for data as much logic as JavaScript natively provides.
 - [Partials](https://github.com/gaf3/dotroute/wiki/Partials) - Bits of pages that you use over and over, like headers, footer, tab display, retro issues of Cat Fancy. 
