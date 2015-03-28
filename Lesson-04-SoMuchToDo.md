@@ -109,99 +109,32 @@ doTRoute.js is for when most of the work is done via and API and you need to jus
 2. Gives a count of todos - all, incomplete, and complete
 3. Creates a new todo from a text of the todo
 4. Allows a todo to be updated complete/incomplete
-5. Allows all todos to be updated complete/incomplete
+5. Allows all todos to be updated complete/incomplete, or change the text
 6. Allows a todo to be deleted
 7. Gives a count of todos
 8. All this is saved using browser local storage
 
-Since the writing of such an API is beyond the scope of this lesson, I just whipped it up:
+Since the writing of such an API is beyond the scope of this lesson, I just whipped it up.  Grab [todo.api.js](http://gaf3.github.io/dotroute/lessons/so-much-todo/js/todo.api.js) and throw it in the so-much-todo/js directory.
 
-```javascript
-var todoAPI = {
-    todos: [],
-    save: function() {
-        localStorage.setItem("todos", JSON.stringify(this.todos));
-    },
-    load: function() {
-        this.todos = JSON.parse(localStorage.getItem("todos") || "[]");
-    },
-    next: function() {
-        max = 0; 
-        for (var index = 0; index < this.todos.length; index++) {
-            if (this.todos[index].id > max) {
-                max = this.todos[index].id;
-            }
-        }
-        return max+1;
-    },
-    find: function(id) {
-        for (var index = 0; index < this.todos.length; index++) {
-            if (this.todos[index].id == id) {
-                return index;
-            }
-        }
-    },
-    list: function(status) {
-        var list = [];
-        for (var index = 0; index < this.todos.length; index++) {
-            if (status === null || status == this.todos[index].status) {
-                list.push(this.todos[index]);
-            }
-        }
-        return list;
-    },
-    count: function() {
-        var count = {
-            total: this.todos.length,
-            complete: 0,
-            incomplete: 0
-        };
-        for (var index = 0; index < this.todos.length; index++) {
-            count[this.todos[index].status]++;
-        }
-        return count;
-    },
-    create: function(text) {
-        this.todos.push({id: this.next(),text: text, status: "incomplete"});
-        this.save();
-    },
-    update: function(id,text,status) { 
-        if (id === null) {
-            for (var index = 0; index < this.todos.length; index++) {
-                this.update(this.todos[index].id,text,status);
-            }
-        } else {
-            var index = this.find(id);
-            if (index !== null) {
-                if (text !== null) {
-                    this.todos[index].text = text;
-                }
-                if (status !== null) {
-                    this.todos[index].status = status;
-                }
-                this.save();
-            }
-        }
-    },
-    destroy: function(id) {
-        var index = this.find(id);
-        if (index !== null) {
-            this.todos.splice(index,1);
-        }
-        this.save();
-    },
-    purge: function() {
-        for (var index = this.todos.length - 1; index > -1; index--) {
-            if ("complete" == this.todos[index].status) {
-                this.todos.splice(index,1);
-            }
-        }
-        this.save();
-    }
-};
-```
+#### What it does
 
-Save this to a file called todo.api.js in so-much-todo/js. 
+There's a lot in there, but we're only using some of the functionality. First a todo has the following properties:
+- id - How to identify a todo, ie 5
+- text - The text of the todo, "Get it done", etc.
+- status - Whether the todo is "complete" or "incomplete"
+
+And here's the API functions we care about
+- load() - Loads todos from local storage (there's save() too but it's called automatically when needed)
+- list(status) - Returns array of todos matching status, or all if status is null
+- count() - Returns object of counts total, complete, and incomplete
+- create(text) - Creates a new todo with text
+- update(id,text,status) - Updates todo by id with text and/or status.  If id is null, all are updated
+- destroy(id) - Delete todo by id
+- purge() - Deletes all completed todos
+
+#### Testing
+
+Of course, I don't want to give you bum code, so I wrote unittests verify these and all the internal functions.  You can give it a shot [here](http://gaf3.github.io/dotroute/lessons/so-much-todo/test/) and see the tests themselves [here](http://gaf3.github.io/dotroute/lessons/so-much-todo/test/test_todo.api.js)
 
 ## Conclusion
 
