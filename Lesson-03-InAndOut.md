@@ -201,13 +201,15 @@ Pulling all this together, we can see end to end how routes and controllers inte
 
 1. When the hash is set to "#/south/", the south route is matched.  
 2. Once matched, our app calls its enter function, which is the Doors controller's front function.  
-3. That function sets the controller context to a simple object, where the door attribute equals "front".  
+3. That function sets the controller context to an object where the door attribute equals "front".  
 4. That object is then sent to the application's render function
 5. Our Complex template then renders "I came in through the front door"
 
-The same is true with the north route.  The only difference is it also has an exit function that pops up you should check the back door every time you leave the route. 
+The same is true with the north route.  The only difference is the data and it also has an exit function that pops up you should check the back door every time you leave the route. 
 
-If you're wondering, yes, you don't have to have a property called it in your controller, and can send whatever you want to render as an object.  I've been doing this so far because it's clear that the it in controller is the it in the template.  It's also nice to use it for the check function. 
+If you're wondering, yes, you don't have to have a property called it in your controller. You can send whatever you want to render as an object.  I've been doing this so far because it's clear that the it in controller is the it in the template.  
+
+It's also nice to maintain that information for other calls, like for the check function. 
 
 But as said before, use whatever makes sense to you. 
 
@@ -216,3 +218,5 @@ But as said before, use whatever makes sense to you.
 Feel free to compare it to the one I made at [In And Out](http://gaf3.github.io/dotroute/lessons/in-and-out) if you haven't already.
 
 So this ends the tool box lessons, lessons for showing you what it can do.  Subsequent lessons will be more cookbook based, i.e. if you want to do this, here's how. 
+
+And enough of this drab looking bullcrap.  Let's do something pretty. 
