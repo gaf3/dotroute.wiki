@@ -12,12 +12,12 @@ The ToDo is a simple app that lists our what you need to do. Here the ToDo spec 
 
 1. It displays a list of todos for a user to see. This list will grow and shrink as the user adds and removes todos.
 2. It accepts text in an input for entry of new todos. Hitting the enter key creates the new item and displays it in the list below.
-3. It provides a checkbox to toggle between complete and incomplete states for each todo. New todos start as incomplete.
-4. It displays the number of incomplete todos and keeps this count updated as new todos are added and existing todos are completed.
-5. It provides links for the user to navigate between lists showing all, incomplete, and completed todos.
+3. It provides a checkbox to toggle between complete and active states for each todo. New todos start as active.
+4. It displays the number of active todos and keeps this count updated as new todos are added and existing todos are completed.
+5. It provides links for the user to navigate between lists showing all, active, and completed todos.
 6. It provides a button to remove all completed todos and informs the user of the number of completed todos. This button will not be visible if there are no completed todos.
 7. It provides a button to remove a single specific todo. This button displays as a user hovers over a todo and takes the form of a red X.
-8. It provides a checkbox to toggle all existing todos between complete and incomplete states. Further, when all todos are completed this checkbox becomes checked without user interaction.
+8. It provides a checkbox to toggle all existing todos between complete and active states. Further, when all todos are completed this checkbox becomes checked without user interaction.
 9. It allows a user to double click to show a textfield for editing a single todo. Hitting the enter key or moving focus outside of this textfield will persist the changed text.
 10. It retains a user's todos between application loads by using the browser's localstorage mechanism.
 
@@ -102,15 +102,19 @@ Finally create an index.html file in so-much-todo, which is basically stolen fro
 
 This'll serve as a good starting point for what we want everything to look like.  Open up index.html in a browser to make sure everything checks out. 
 
+### Planning
+
+From a URL perspective, we need only three.  We're listing todos in this page and we need to list all, completed and active. 
+
 ### API
 
 doTRoute.js is for when most of the work is done via and API and you need to just make the pretty.  So looking at the functional requirements, we'll need an API that:
 
-1. Return list of todos - all, incomplete, and complete
-2. Gives a count of todos - all, incomplete, and complete
+1. Return list of todos - all, active, and completed
+2. Gives a count of todos - all, active, and completed
 3. Creates a new todo from a text of the todo
-4. Allows a todo to be updated complete/incomplete
-5. Allows all todos to be updated complete/incomplete, or change the text
+4. Allows a todo to be updated completed/active
+5. Allows all todos to be updated completed/active, or change the text
 6. Allows a todo to be deleted
 7. Gives a count of todos
 8. All this is saved using browser local storage
@@ -122,12 +126,12 @@ Since the writing of such an API is beyond the scope of this lesson, I just whip
 There's a lot in there, but we're only using some of the functionality externally. First a todo has the following properties:
 - id - How to identify a todo, ie 5
 - text - The text of the todo, "Get it done", etc.
-- status - Whether the todo is "complete" or "incomplete"
+- status - Whether the todo is "completed" or "active"
 
 And here's the API functions we care about
 - load() - Loads todos from local storage (there's save() too but it's called automatically when needed)
 - list(status) - Returns array of todos matching status, or all if status is null
-- count() - Returns object of counts, including complete, incomplete, and total
+- count() - Returns object of counts, including completed, active, and total
 - create(text) - Creates a new todo using text as text because yo dawg
 - update(id,text,status) - Updates todo by id with text and/or status.  If id is null, all are updated
 - destroy(id) - Delete todo by id
@@ -252,11 +256,13 @@ Here's what we're doing:
 
 We're just creating the application, using ajax to turn our one template file into a string, and then registering a route that renders that template. 
 
+Refresh index.html in your brower to make sure it still works. 
+
 ### Creating
 
-Let's tackle creating first.  We want to be able to type a new ToDo in that input textfield, hit return and it create a new ToDo. 
+Let's tackle creating next.  We want to be able to type a new ToDo in that input textfield, hit return and it create a new ToDo. 
 
-
+To do this, we need to listen for when keys are pressed on that 
 
 ## Conclusion
 
