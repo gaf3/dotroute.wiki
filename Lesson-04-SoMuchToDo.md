@@ -605,7 +605,7 @@ Well, congrats.  You've just completed you're first smei-useful doTRoute.js appl
 
 You might want to compare with the same at [Ember.js](http://guides.emberjs.com/v1.10.0/getting-started/).  
 
-If you do either tutorial, you should be able to answer these questions:
+With either tutorial, you should be able to answer these questions:
 - How quick was I able to complete the task?
 - How well do I udnerstand what's going on?
 - How many new concepts did I have to learn?
