@@ -115,14 +115,12 @@ doTRoute.js is for when most of the work is done via an API, typically RESTful, 
 
 Since the writing of such an API is beyond the scope of this lesson, I just whipped it up.  Grab [todo.api.js](http://gaf3.github.io/dotroute/lessons/so-much-todo/js/todo.api.js) and throw it in the so-much-todo/js directory.
 
-#### What it does
-
-First a todo has the following properties:
+In the API, a todo has the following properties:
 - id - How to identify a todo, ie 5
 - text - The text of the todo, "Get it done", etc.
 - status - Whether the todo is "completed" or "active"
 
-And these are the API functions we'll be using
+And these are the functions we'll be using fomr the API:
 - load() - Loads todos from local storage (there's save() too but it's called automatically when needed)
 - list(status) - Returns array of todos matching status, or all if status is false
 - count() - Returns object of counts, including completed, active, and total
