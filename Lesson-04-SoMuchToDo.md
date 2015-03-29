@@ -6,9 +6,9 @@ In this lesson, we'll actually create a semi useful app, and maybe troll Ember.j
 
 We're going to create Ember.js's ToDo example in doTRoute.js.  Seriously, I ain't trolling.  I just thought it'd be nice to see the same app done two different ways so folks can solidly evaluate which framework works best for them and their business needs. 
 
-## Business Requirements
+## Functional Spec
 
-When starting a project, I find it best to have a solid set of business requirements which you can translate into a functional spec and use as a guide for decisions. But in this case since we're doing a comparison, we can start straight up with the functional spec.  Here the ToDO spec from the Ember site:
+The ToDo is a simple app that lists our what you need to do. Here the ToDo spec from the Ember site:
 
 1. It displays a list of todos for a user to see. This list will grow and shrink as the user adds and removes todos.
 2. It accepts text in an input for entry of new todos. Hitting the enter key creates the new item and displays it in the list below.
@@ -139,64 +139,79 @@ Of course, I don't want to give you bum code, so I wrote unittests verify these 
 
 You can always start wherever with these things, but I'm feeling templates at the moment.  We need to take that static mock up, split it up into useful parts, and breathe some life into them with some doT.js action. 
 
-Since we really only have one page, we really only need one template.  This time, let's put our templates in separate files.
+It'll be easier for me to explain what to do where if we split things up.  Plus, in practice, you'll usually be splitting things up anyway. And this time, let's put it in a separate files.
 
-Every time we add a todo, update, whatevs, we'll need to refresh all the todos we're looking at.  So that list of todos is our only template. So rip out all this form the index.html body tag:
+First we'll create a templating for creating.  Pull this text out of index.html and throw into a file called header.html
 
 ```html
-<section id="todoapp">
-  <header id="header">
+<header id="header">
     <h1>todos</h1>
     <input type="text" id="new-todo" placeholder="What needs to be done?" />
-  </header>
+</header>
+```
 
-  <section id="main">
+Then pull this out and create a file called main.html:
+
+```html
+<section id="main">
     <ul id="todo-list">
-      <li class="completed">
-        <input type="checkbox" class="toggle">
-        <label>Learn doTRoute.js</label><button class="destroy"></button>
-      </li>
-      <li>
-        <input type="checkbox" class="toggle">
-        <label>...</label><button class="destroy"></button>
-      </li>
-      <li>
-        <input type="checkbox" class="toggle">
-        <label>Productivity!</label><button class="destroy"></button>
-      </li>
+        <li class="completed">
+            <input type="checkbox" class="toggle">
+            <label>Learn doTRoute.js</label><button class="destroy"></button>
+        </li>
+        <li>
+            <input type="checkbox" class="toggle">
+            <label>...</label><button class="destroy"></button>
+        </li>
+        <li>
+            <input type="checkbox" class="toggle">
+            <label>Productivity!</label><button class="destroy"></button>
+        </li>
     </ul>
-
     <input type="checkbox" id="toggle-all">
-  </section>
+</section>
+```
 
-  <footer id="footer">
+Then pull this out and create a file called footer.html:
+
+```html
+<footer id="footer">
     <span id="todo-count">
-      <strong>2</strong> todos left
+        <strong>2</strong> todos left
     </span>
     <ul id="filters">
-      <li>
-        <a href="all" class="selected">All</a>
-      </li>
-      <li>
-        <a href="active">Active</a>
-      </li>
-      <li>
-        <a href="completed">Completed</a>
-      </li>
+        <li>
+            <a href="all" class="selected">All</a>
+        </li>
+        <li>
+            <a href="active">Active</a>
+        </li>
+        <li>
+            <a href="completed">Completed</a>
+        </li>
     </ul>
-
     <button id="clear-completed">
-      Clear completed (1)
+        Clear completed (1)
     </button>
-  </footer>
-</section>
-
-<footer id="info">
-  <p>Double-click to edit a todo</p>
 </footer>
 ```
 
-and put in a separate file called todos.html in the so-much-todo directory. 
+With most of the body gone, pull out what's left in the tag into a file called todos.html and pop in some references:
+
+```html
+<section id="todoapp">
+{{#ref.Header}}
+{{#ref.Main}}
+{{#ref.Footer}}
+</section>
+<footer id="info">
+    <p>Double-click to edit a todo</p>
+</footer>
+```
+
+So why not an info.html for that last bit, or even a todoapp.html for everything above?  Sure, that'd work fine, but it's unneccesary.  The reason we pulled things out is because it'll be easier for me to explain what to change.  Since we won't be changing todoapp or info, there's no value in doing the extra work.  
+
+My philosophy dictates don't bother with anything if you won't get anything.  Your philosophy may be differnt, so use what works for you.
 
 Then add all the required JavaScript, including a yet created so-much-todo.js, to index.html so it looks like this:
 
@@ -216,16 +231,32 @@ Then add all the required JavaScript, including a yet created so-much-todo.js, t
 </html>
 ```
 
-Ok, putting Humpty Dumpty bad together again.  In our app, all we need to do is load up our new template and create a route that renders it.  Here's how in so-much-todo.js:
+Ok, time to put Humpty Dumpty back together again.  In our app, all we need to do is load up our new template files and create a route that renders it.  Here's how in so-much-todo.js:
 
 ```javascript
-TodosApp = new DoTRoute.Application();
+TodoApp = new DoTRoute.Application();
 
-TodosApp.template("Todos",$.ajax({url: "todos.html", async: false}).responseText);
-TodosApp.route("home","/","Todos");
+TodoApp.partial("Header",$.ajax({url: "header.html", async: false}).responseText);
+TodoApp.partial("Main",$.ajax({url: "main.html", async: false}).responseText);
+TodoApp.partial("Footer",$.ajax({url: "footer.html", async: false}).responseText);
+
+TodoApp.template("Todos",$.ajax({url: "todos.html", async: false}).responseText,null,TodoApp.partials);
+TodoApp.route("home","/","Todos");
 ```
 
+Here's what we're doing:
+- Creating an application named TodoApp
+- Using ajax to load our header, main, and footer templates and register them as partials
+- Using ajax to load our todos template, and compile and register using our partials
+- Creating a route that simple dispays
+
 We're just creating the application, using ajax to turn our one template file into a string, and then registering a route that renders that template. 
+
+### Creating
+
+Let's tackle creating first.  We want to be able to type a new ToDo in that input textfield, hit return and it create a new ToDo. 
+
+
 
 ## Conclusion
 
