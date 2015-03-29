@@ -8,7 +8,7 @@ We're going to create Ember.js's ToDo example in doTRoute.js.  Seriously, I ain'
 
 ## Business Requirements
 
-When starting a project, I find it best to have a solid set of business requirements which you can translate into a functional spec and use as a guide for decisions. But in this case since we're doing a comparison, we can start straight up with the functional spec.  Here it is from the Ember site:
+When starting a project, I find it best to have a solid set of business requirements which you can translate into a functional spec and use as a guide for decisions. But in this case since we're doing a comparison, we can start straight up with the functional spec.  Here the ToDO spec from the Ember site:
 
 1. It displays a list of todos for a user to see. This list will grow and shrink as the user adds and removes todos.
 2. It accepts text in an input for entry of new todos. Hitting the enter key creates the new item and displays it in the list below.
@@ -33,7 +33,7 @@ Then grab [jQuery](http://jquery.com/) and [doT.js](http://olado.github.io/doT/)
 
 Then grab doTRoute.js from the repo [here](https://github.com/gaf3/dotroute/blob/master/src/doTRoute.js), and place it in so-much-todo/js. 
 
-Finally, grab the Ember files [style.css](http://emberjs.com.s3.amazonaws.com/getting-started/style.css) and [bg.png](http://emberjs.com.s3.amazonaws.com/getting-started/bg.png) place them in the so-much-todo. 
+Finally, grab the Ember files [style.css](http://emberjs.com.s3.amazonaws.com/getting-started/style.css) and [bg.png](http://emberjs.com.s3.amazonaws.com/getting-started/bg.png) place them in the so-much-todo directory. 
 
 Finally create an index.html file in so-much-todo, which is basically stolen from Ember.js's site:
 
@@ -56,7 +56,7 @@ Finally create an index.html file in so-much-todo, which is basically stolen fro
         <ul id="todo-list">
           <li class="completed">
             <input type="checkbox" class="toggle">
-            <label>Learn Ember.js</label><button class="destroy"></button>
+            <label>Learn doTRoute.js</label><button class="destroy"></button>
           </li>
           <li>
             <input type="checkbox" class="toggle">
@@ -64,7 +64,7 @@ Finally create an index.html file in so-much-todo, which is basically stolen fro
           </li>
           <li>
             <input type="checkbox" class="toggle">
-            <label>Profit!</label><button class="destroy"></button>
+            <label>Productivity!</label><button class="destroy"></button>
           </li>
         </ul>
 
@@ -105,6 +105,7 @@ This'll serve as a good starting point for what we want everything to look like.
 ### API
 
 doTRoute.js is for when most of the work is done via and API and you need to just make the pretty.  So looking at the functional requirements, we'll need an API that:
+
 1. Return list of todos - all, incomplete, and complete
 2. Gives a count of todos - all, incomplete, and complete
 3. Creates a new todo from a text of the todo
@@ -126,15 +127,13 @@ There's a lot in there, but we're only using some of the functionality. First a 
 And here's the API functions we care about
 - load() - Loads todos from local storage (there's save() too but it's called automatically when needed)
 - list(status) - Returns array of todos matching status, or all if status is null
-- count() - Returns object of counts total, complete, and incomplete
-- create(text) - Creates a new todo with text
+- count() - Returns object of counts, including complete, incomplete, and total
+- create(text) - Creates a new todo using text as text because yo dawg
 - update(id,text,status) - Updates todo by id with text and/or status.  If id is null, all are updated
 - destroy(id) - Delete todo by id
 - purge() - Deletes all completed todos
 
-#### Testing
-
-Of course, I don't want to give you bum code, so I wrote unittests verify these and all the internal functions.  You can give it a shot [here](http://gaf3.github.io/dotroute/lessons/so-much-todo/test/) and see the tests themselves [here](http://gaf3.github.io/dotroute/lessons/so-much-todo/test/test_todo.api.js)
+Of course, I don't want to give you bum code, so I wrote unittests verify these and all the internal functions.  You can give it a shot [here](http://gaf3.github.io/dotroute/lessons/so-much-todo/test/) and see the tests themselves [here](http://gaf3.github.io/dotroute/lessons/so-much-todo/test/test_todo.api.js).
 
 ## Conclusion
 
