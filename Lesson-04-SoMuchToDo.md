@@ -237,7 +237,7 @@ Refresh index.html in your brower to make sure it still works.  Should look the 
 
 ### Creating
 
-For doing stuff, let's tackle creating first.  From our requirements, we need to be able to type a new todo in that input textfield, hit return and it create a new todo. 
+For doing stuff, let's tackle creating first.  From our requirements, we need to be able to type a new todo in that input text field, hit return and have it create a new todo. 
 
 To do this, we need to listen for when keys are pressed on that input.  We'll do that with a controller.  Here it is added to so-much-todo.js:
 
@@ -269,10 +269,10 @@ Now modify the text input (note the id) in the listing.html template:
 How's how they work together.
 - Every time you hit a key in that text box, our new create() function is called with an event containing
   - What key was pressed (keyCode)
-  - What input trigger the event (target) 
-- If the key pressed is enter (13) and the there's something in the text field
-- Create a new todo using the api and the text from the input
-- Refreshes whatever the current route is
+  - What input triggered the event (target) 
+- If the key pressed is enter (13) and there's something in the text field
+  - Create a new todo using the api and the text from the input
+  - Refreshes whatever the current route is
 
 Refresh the page.  Type something in that top box and hit return.  It should disappear. 
 
@@ -284,11 +284,11 @@ SoMuch.ToDo.todos
 
 You should see a list with your new one it it.  Add a few more and check those as well. 
 
-Wait a second.  We never tied our Controller to our Route.  Is automagic afoot here?
+Wait a second.  We never tied our Changes controller to our Listing route.  Is there automagic afoot?
 
-Nope. There's no need to tie them yet. A controller is just a bunch of related functions.  It's purpose is mainly good code organization.  We can call functions on it and have nothing to do with a route.  
+Nope. There's no need to tie them yet. A controller is just a bunch of related functions.  Its purpose is mainly good code organization.  We can call functions on it and have nothing to do with a route.  
 
-The reason the refresh call works is that just reissues the current route in the application.  In doing so, we wipe the text box and eventually some other things. 
+The reason the refresh call works is that just reissues the current route in the application.  In doing so, we wipe the text box redisplay the page. 
 
 Now we do need to eventuallty tie them together, which we'll do next. 
 
@@ -336,7 +336,7 @@ SoMuch.route("some","/{status:^(active|completed)$}/","Listing","Changes","some"
 ```
 
 Here's what we did:
-- The 'all' route now calls our controller's all() function
+- The 'all' route now calls our controller's all() function when entered
 - The all() function 
   - Gets all the todos and all the counts
   - Stores them to our controller context (it)
@@ -344,7 +344,7 @@ Here's what we did:
 - The 'some' route 
   - Uses a regex to match '/' + either 'active' or 'completed' + '/'
   - Stores the result of that match to a path parameter called 'status'
-  - Calls the some() function
+  - Calls the some() function when entered
 - The some() function 
   - Gets the todos matching the status parameter and all the counts 
   - Stores them to our controller context (it)
