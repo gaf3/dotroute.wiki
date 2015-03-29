@@ -237,7 +237,7 @@ Refresh index.html in your brower to make sure it still works.  Should look the 
 
 ### Creating
 
-Let's tackle creating forst.  From our requirements, we need to be able to type a new todo in that input textfield, hit return and it create a new todo. 
+For doing stuff, let's tackle creating first.  From our requirements, we need to be able to type a new todo in that input textfield, hit return and it create a new todo. 
 
 To do this, we need to listen for when keys are pressed on that input.  We'll do that with a controller.  Here it is added to so-much-todo.js:
 
