@@ -212,7 +212,9 @@ In any event, now add all the required JavaScript, including a yet created so-mu
 </html>
 ```
 
-Ok, time to put Humpty Dumpty back together again.  In our app, all we need to do is load up our new template files and create a route that renders it.  Here's how in so-much-todo.js:
+Ok, time to put Humpty Dumpty back together again.  In our app, all we need to do is load up our new template files and create a route that renders it.  
+
+Create a file called so-much-todo.js in so-much-todo/js (yo) and pimp it with this bling:
 
 ```javascript
 SoMuch = new DoTRoute.Application();
@@ -226,12 +228,12 @@ SoMuch.route("all","/","Listing");
 
 Here's what we're doing:
 - Creating an application named SoMuch
-- Creating an API to interact with todos and making it part of SoMuch
+- Creating an API (from todo.apijs) to interact with todos and making it part of SoMuch
 - Loading our saved todos from local storage (which don't exist yet, but will)
 - Using ajax to load our listing template, and compile and register it
 - Creating a route that simply displays that template
 
-Refresh index.html in your brower to make sure it still works. 
+Refresh index.html in your brower to make sure it still works.  Should look the same with less indenting. 
 
 ### Creating
 
