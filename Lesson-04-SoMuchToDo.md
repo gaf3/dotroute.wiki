@@ -35,199 +35,177 @@ Then grab doTRoute.js from the repo [here](https://github.com/gaf3/dotroute/blob
 
 Finally, grab the Ember files [style.css](http://emberjs.com.s3.amazonaws.com/getting-started/style.css) and [bg.png](http://emberjs.com.s3.amazonaws.com/getting-started/bg.png) place them in the so-much-todo directory. 
 
-Finally create an index.html file in so-much-todo, which is basically stolen from Ember.js's site:
+Finally create an index.html file in so-much-todo, which is basically stolen and "augmented" from Ember.js's site:
 
 ```html
-<!doctype html>
+<!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="utf-8">
-    <title>So Much ToDo!</title>
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <section id="todoapp">
-      <header id="header">
-        <h1>todos</h1>
-        <input type="text" id="new-todo" placeholder="What needs to be done?" />
-      </header>
-
-      <section id="main">
-        <ul id="todo-list">
-          <li class="completed">
-            <input type="checkbox" class="toggle">
-            <label>Learn doTRoute.js</label><button class="destroy"></button>
-          </li>
-          <li>
-            <input type="checkbox" class="toggle">
-            <label>...</label><button class="destroy"></button>
-          </li>
-          <li>
-            <input type="checkbox" class="toggle">
-            <label>Productivity!</label><button class="destroy"></button>
-          </li>
-        </ul>
-
-        <input type="checkbox" id="toggle-all">
-      </section>
-
-      <footer id="footer">
-        <span id="todo-count">
-          <strong>2</strong> todos left
-        </span>
-        <ul id="filters">
-          <li>
-            <a href="all" class="selected">All</a>
-          </li>
-          <li>
-            <a href="active">Active</a>
-          </li>
-          <li>
-            <a href="completed">Completed</a>
-          </li>
-        </ul>
-
-        <button id="clear-completed">
-          Clear completed (1)
-        </button>
-      </footer>
-    </section>
-
-    <footer id="info">
-      <p>Double-click to edit a todo</p>
-    </footer>
-  </body>
+    <head>
+        <meta charset="utf-8">
+        <title>So Much ToDo!</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <section id="todoapp">
+            <header id="header">
+                <h1>todos</h1>
+                <input type="text" id="new-todo" placeholder="What needs to be done?"/>
+            </header>
+            <section id="main">
+                <ul id="todo-list">
+                    <li class="completed">
+                        <input type="checkbox" class="toggle" checked/>
+                        <label>Learn doTRoute.js</label>
+                        <button class="destroy"/>
+                    </li>
+                    <li>
+                        <input type="checkbox" class="toggle" />
+                        <label>...</label>
+                        <button class="destroy"/>
+                    </li>
+                    <li>
+                        <input type="checkbox" class="toggle" />
+                        <label>Troll Ember.js</label>
+                        <button class="destroy"/>
+                    </li>
+                </ul>
+                <input type="checkbox" id="toggle-all" /> 
+            </section>
+            <footer id="footer">
+                <span id="todo-count">
+                    <strong>2</strong> todos left
+                </span>
+                <ul id="filters">
+                    <li>
+                        <a href="all" class="selected">All</a>
+                    </li>
+                    <li>
+                        <a href="active">Active</a>
+                    </li>
+                    <li>
+                        <a href="completed">Completed</a>
+                    </li>
+                </ul>
+                <button id="clear-completed">
+                    Clear completed (1)
+                </button>
+            </footer>
+        </section>
+        <footer id="info">
+            <p>Double-click to edit a todo</p>
+        </footer>
+    </body>
 </html>
 ```
 
-This'll serve as a good starting point for what we want everything to look like.  Open up index.html in a browser to make sure everything checks out. 
-
-### Planning
-
-From a URL perspective, we need only three.  We're listing todos in this page and we need to list all, completed and active. 
+This'll serve as a good starting point for what we want everything to look like.  Open up index.html in a browser to make sure everything checks out.  It should look like [this](http://gaf3.github.io/dotroute/lessons/so-much-todo/start.html). 
 
 ### API
 
-doTRoute.js is for when most of the work is done via and API and you need to just make the pretty.  So looking at the functional requirements, we'll need an API that:
+doTRoute.js is for when most of the work is done via an API, typically RESTful and you need to just make the pretty.  So looking at the functional requirements, we'll need an API that:
 
 1. Return list of todos - all, active, and completed
 2. Gives a count of todos - all, active, and completed
 3. Creates a new todo from a text of the todo
-4. Allows a todo to be updated completed/active
-5. Allows all todos to be updated completed/active, or change the text
+4. Allows a todo to be updated, status and text
+5. Allows all todos to be updated, at least status
 6. Allows a todo to be deleted
-7. Gives a count of todos
-8. All this is saved using browser local storage
+7. Allows all completed todos to be deleted
+8. Gives a count of todos
+9. All this is saved using browser local storage
 
 Since the writing of such an API is beyond the scope of this lesson, I just whipped it up.  Grab [todo.api.js](http://gaf3.github.io/dotroute/lessons/so-much-todo/js/todo.api.js) and throw it in the so-much-todo/js directory.
 
 #### What it does
 
-There's a lot in there, but we're only using some of the functionality externally. First a todo has the following properties:
+First a todo has the following properties:
 - id - How to identify a todo, ie 5
 - text - The text of the todo, "Get it done", etc.
 - status - Whether the todo is "completed" or "active"
 
-And here's the API functions we care about
+And these are the API functions we'll be using
 - load() - Loads todos from local storage (there's save() too but it's called automatically when needed)
-- list(status) - Returns array of todos matching status, or all if status is null
+- list(status) - Returns array of todos matching status, or all if status is false
 - count() - Returns object of counts, including completed, active, and total
 - create(text) - Creates a new todo using text as text because yo dawg
-- update(id,text,status) - Updates todo by id with text and/or status.  If id is null, all are updated
+- update(id,text,status) - Updates todo by id with text and/or status.  If id is false, all are updated
 - destroy(id) - Delete todo by id
 - purge() - Deletes all completed todos
 
-Of course, I don't want to give you bum code, so I wrote unittests verify these and all the internal functions.  You can give it a shot [here](http://gaf3.github.io/dotroute/lessons/so-much-todo/test/) and see the tests themselves [here](http://gaf3.github.io/dotroute/lessons/so-much-todo/test/test_todo.api.js).
+Of course, I don't want to give you shite code, so I wrote unit tests verify these and all the internal functions.  You can give 'em a shot [here](http://gaf3.github.io/dotroute/lessons/so-much-todo/test/) and see the tests themselves [here](http://gaf3.github.io/dotroute/lessons/so-much-todo/test/test_todo.api.js).
 
 ### Templating
 
-You can always start wherever with these things, but I'm feeling templates at the moment.  We need to take that static mock up, split it up into useful parts, and breathe some life into them with some doT.js action. 
-
-It'll be easier for me to explain what to do where if we split things up.  Plus, in practice, you'll usually be splitting things up anyway. And this time, let's put it in a separate files.
-
-First we'll create a templating for creating.  Pull this text out of index.html and throw into a file called header.html
-
-```html
-<header id="header">
-    <h1>todos</h1>
-    <input type="text" id="new-todo" placeholder="What needs to be done?" />
-</header>
-```
-
-Then pull this out and create a file called main.html:
-
-```html
-<section id="main">
-    <ul id="todo-list">
-        <li class="completed">
-            <input type="checkbox" class="toggle">
-            <label>Learn doTRoute.js</label><button class="destroy"></button>
-        </li>
-        <li>
-            <input type="checkbox" class="toggle">
-            <label>...</label><button class="destroy"></button>
-        </li>
-        <li>
-            <input type="checkbox" class="toggle">
-            <label>Productivity!</label><button class="destroy"></button>
-        </li>
-    </ul>
-    <input type="checkbox" id="toggle-all">
-</section>
-```
-
-Then pull this out and create a file called footer.html:
-
-```html
-<footer id="footer">
-    <span id="todo-count">
-        <strong>2</strong> todos left
-    </span>
-    <ul id="filters">
-        <li>
-            <a href="all" class="selected">All</a>
-        </li>
-        <li>
-            <a href="active">Active</a>
-        </li>
-        <li>
-            <a href="completed">Completed</a>
-        </li>
-    </ul>
-    <button id="clear-completed">
-        Clear completed (1)
-    </button>
-</footer>
-```
-
-With most of the body gone, pull out what's left in the tag into a file called todos.html and pop in some references:
+You can always start wherever with these things, but I'm feeling all templatey at the moment.  We're just going to use one because we really only have one view and I'm a proponent of only doing what you need to do to achieve success.  Rip out everything in index.html's body tag and throw into a file called listing.html in the so-much-todo directory.  It should look like this:
 
 ```html
 <section id="todoapp">
-{{#ref.Header}}
-{{#ref.Main}}
-{{#ref.Footer}}
+    <header id="header">
+        <h1>todos</h1>
+        <input type="text" id="new-todo" placeholder="What needs to be done?"/>
+    </header>
+    <section id="main">
+        <ul id="todo-list">
+            <li class="completed">
+                <input type="checkbox" class="toggle" checked/>
+                <label>Learn doTRoute.js</label>
+                <button class="destroy"/>
+            </li>
+            <li>
+                <input type="checkbox" class="toggle" />
+                <label>...</label>
+                <button class="destroy"/>
+            </li>
+            <li>
+                <input type="checkbox" class="toggle" />
+                <label>Troll Ember.js</label>
+                <button class="destroy"/>
+            </li>
+        </ul>
+        <input type="checkbox" id="toggle-all" /> 
+    </section>
+    <footer id="footer">
+        <span id="todo-count">
+            <strong>2</strong> todos left
+        </span>
+        <ul id="filters">
+            <li>
+                <a href="all" class="selected">All</a>
+            </li>
+            <li>
+                <a href="active">Active</a>
+            </li>
+            <li>
+                <a href="completed">Completed</a>
+            </li>
+        </ul>
+        <button id="clear-completed">
+            Clear completed (1)
+        </button>
+    </footer>
 </section>
 <footer id="info">
     <p>Double-click to edit a todo</p>
 </footer>
 ```
 
-So why not an info.html for that last bit, or even a todoapp.html for everything above?  Sure, that'd work fine, but it's unneccesary.  The reason we pulled things out is because it'll be easier for me to explain what to change.  Since we won't be changing todoapp or info, there's no value in doing the extra work.  
+Why .html when we're going to make it a template?  Well, it'll be mostly HTML, and most editors would rather render it like that.  Currently, I'm using an extension of .dot for my templates in honor of doT.js (with some editor changes), but I figured for someone starting out, best to just have what they already have work. 
 
-My philosophy dictates don't bother with anything if you won't get anything.  Your philosophy may be differnt, so use what works for you.
+As I've said before, use what works for you.  If there's a strong community preference (in the handful of people who actually know this framework exists) I'd be glad to set some standard. 
 
-Then add all the required JavaScript, including a yet created so-much-todo.js, to index.html so it looks like this:
+In any event, now add all the required JavaScript, including a yet created so-much-todo.js, to index.html so it looks like this:
 
 ```html
 <!DOCTYPE html>
 <html>
     <head>
+        <meta charset="utf-8">
         <title>So Much ToDo!</title>
         <link rel="stylesheet" href="style.css">
         <script src="js/jquery.js"></script>
         <script src="js/doT.js"></script>
         <script src="js/doTRoute.js"></script>
+        <script src="js/todo.api.js"></script>
         <script src="js/so-much-todo.js"></script>
     </head>
     <body>
@@ -238,34 +216,401 @@ Then add all the required JavaScript, including a yet created so-much-todo.js, t
 Ok, time to put Humpty Dumpty back together again.  In our app, all we need to do is load up our new template files and create a route that renders it.  Here's how in so-much-todo.js:
 
 ```javascript
-TodoApp = new DoTRoute.Application();
+SoMuch = new DoTRoute.Application();
+SoMuch.ToDo = new todoAPI();
+SoMuch.ToDo.load();
 
-TodoApp.partial("Header",$.ajax({url: "header.html", async: false}).responseText);
-TodoApp.partial("Main",$.ajax({url: "main.html", async: false}).responseText);
-TodoApp.partial("Footer",$.ajax({url: "footer.html", async: false}).responseText);
+SoMuch.template("Listing",$.ajax({url: "listing.html", async: false}).responseText);
 
-TodoApp.template("Todos",$.ajax({url: "todos.html", async: false}).responseText,null,TodoApp.partials);
-TodoApp.route("home","/","Todos");
+SoMuch.route("all","/","Listing");
 ```
 
 Here's what we're doing:
-- Creating an application named TodoApp
-- Using ajax to load our header, main, and footer templates and register them as partials
-- Using ajax to load our todos template, and compile and register using our partials
-- Creating a route that simple dispays
-
-We're just creating the application, using ajax to turn our one template file into a string, and then registering a route that renders that template. 
+- Creating an application named SoMuch
+- Creating an API to interact with todos and making it part of SoMuch
+- Loading our saved todos from local storage (which don't exist yet, but will)
+- Using ajax to load our listing template, and compile and register it
+- Creating a route that simply displays that template
 
 Refresh index.html in your brower to make sure it still works. 
 
 ### Creating
 
-Let's tackle creating next.  We want to be able to type a new ToDo in that input textfield, hit return and it create a new ToDo. 
+Let's tackle creating forst.  From our requirements, we need to be able to type a new todo in that input textfield, hit return and it create a new todo. 
 
-To do this, we need to listen for when keys are pressed on that 
+To do this, we need to listen for when keys are pressed on that input.  We'll do that with a controller.  Here it is added to so-much-todo.js:
+
+```javascript
+SoMuch = new DoTRoute.Application();
+SoMuch.ToDo = new todoAPI();
+SoMuch.ToDo.load();
+
+SoMuch.controller("Changes",null,{
+    create: function(event) {
+        if(event.keyCode == 13 && $(event.target).val().length) {
+            this.application.ToDo.create($(event.target).val());
+            this.application.refresh();
+        }
+    }
+});
+
+SoMuch.template("Listing",$.ajax({url: "listing.html", async: false}).responseText);
+
+SoMuch.route("all","/","Listing");
+```
+
+Now modify the text input (note the id) in the listing.html template:
+
+```html
+<input type="text" id="new-todo" placeholder="What needs to be done?" onkeydown="SoMuch.controllers.Changes.create(event)" />
+```
+
+How's how they work together.
+- Every time you hit a key in that text box, our new create() function is called with an event containing
+  - What key was pressed (keyCode)
+  - What input trigger the event (target) 
+- If the key pressed is enter (13) and the there's something in the text field
+- Create a new todo using the api and the text from the input
+- Refreshes whatever the current route is
+
+Refresh the page.  Type something in that top box and hit return.  It should disappear. 
+
+How do we know it worked?  Easy.  In your console type:
+
+```javascript
+SoMuch.ToDo.todos
+```
+
+You should see a list with your new one it it.  Add a few more and check those as well. 
+
+Wait a second.  We never tied our Controller to our Route.  Is automagic afoot here?
+
+Nope. There's no need to tie them yet. A controller is just a bunch of related functions.  It's purpose is mainly good code organization.  We can call functions on it and have nothing to do with a route.  
+
+The reason the refresh call works is that just reissues the current route in the application.  In doing so, we wipe the text box and eventually some other things. 
+
+Now we do need to eventuallty tie them together, which we'll do next. 
+
+### Listing
+
+From our requirements, we need to be able to list all todos, active todos, and completed todos.  So we should have the follow URLs and behaviors:
+- / - List all todos
+- /active/ - List all active todos
+- /completed/ - List all completed todos
+
+Let's start with the controller and routes first.  Make them look like this:
+
+```javascript
+SoMuch = new DoTRoute.Application();
+SoMuch.ToDo = new todoAPI();
+SoMuch.ToDo.load();
+
+SoMuch.controller("Changes",null,{
+    create: function(event) {
+        if(event.keyCode == 13 && $(event.target).val().length) {
+            this.application.ToDo.create($(event.target).val());
+            this.application.refresh();
+        }
+    },
+    all: function() {
+        this.it = {
+            todos: this.application.ToDo.list(),
+            counts: this.application.ToDo.counts()
+        };
+        this.application.render(this.it);
+    },
+    some: function() {
+        this.it = {
+            todos: this.application.ToDo.list(this.application.current.path.status),
+            counts: this.application.ToDo.counts()
+        };
+        this.application.render(this.it);
+    }
+});
+
+SoMuch.template("Listing",$.ajax({url: "listing.html", async: false}).responseText);
+
+SoMuch.route("all","/","Listing","Changes","all");
+SoMuch.route("some","/{status:^(active|completed)$}/","Listing","Changes","some");
+```
+
+Here's what we did:
+- The 'all' route now calls our controller's all() function
+- The all() function 
+  - Gets all the todos and all the counts
+  - Stores them to our controller context (it)
+  - Renders the current template (listing) using the current context (it)
+- The 'some' route 
+  - Uses a regex to match '/' + either 'active' or 'completed' + '/'
+  - Stores the result of that match to a path parameter called 'status'
+  - Calls the some() function
+- The some() function 
+  - Gets the todos matching the status parameter and all the counts 
+  - Stores them to our controller context (it)
+  - Renders the current template (listing) using the current context (it)
+
+To make use of that new rendering context, let's modify the template.
+
+In listing.html, update the todo-list to look like this:
+
+```html
+<ul id="todo-list">
+    {{~it.todos :todo}}
+    <li {{? todo.status == "completed" }}class="completed"{{?}}>
+        <input 
+            type="checkbox" class="toggle" 
+            {{? todo.status == "completed" }}checked{{?}}
+        />
+        <label>{{=todo.text}}</label>
+        <button class="destroy"/>
+    </li>
+    {{~}}
+</ul>
+```
+
+Here's what it'll do now
+  - Iterate over the todos in the current context (it) using doT.js's iteration (~)
+  - Apply a class of 'completed' to list item (li) for completed todos using doT.js's conditionals (?)
+  - Apply an attribute of checked to the checkboxes of completed todos using doT.js's conditionals (?)
+  - Output the text of a todo as a label for each todo using doT.js's interpolation (=)
+
+Then modify the footer:
+
+```html
+<footer id="footer">
+    <span id="todo-count">
+        <strong>{{=it.counts.active}}</strong> todo{{?it.counts.active > 1}}s{{?}} left
+    </span>
+    <ul id="filters">
+        <li>
+            <a 
+                href="{{=SoMuch.link('all')}}" 
+                {{? SoMuch.current.route.name == "all"}}class="selected"{{?}}
+            >All</a>
+        </li>
+        <li>
+            <a 
+                href="{{=SoMuch.link('some','active')}}" 
+                {{? SoMuch.current.route.name == "some" && SoMuch.current.path.status == "active" }}class="selected"{{?}}
+            >Active</a>
+        </li>
+        <li>
+            <a 
+                href="{{=SoMuch.link('some','completed')}}" 
+                {{? SoMuch.current.route.name == "some" && SoMuch.current.path.status == "completed" }}class="selected"{{?}}
+            >Completed</a>
+        </li>
+    </ul>
+    <button id="clear-completed" onclick="SoMuch.controllers.Changes.purge()" >
+        Clear completed ({{=it.counts.completed}})
+    </button>
+</footer>
+```
+
+Now we're:
+  - Showing a count of active todos, and gets singulars and plurals right
+  - Linking using our app's link() function by specifying the route name and parameter value
+  - Conditionally applying a class based on the current route and parameter value
+  - Showing a count of completed todos on the clear-completed button
+
+Refresh your index page.  Remeber those few you added before?  You should see them now.  The counts should be real too.  Finally, clicking All, Active, and Completed should change what is listed.
+
+If you're really itching to change the status, use the console to look at the id's of your todos with:
+
+```javascript
+SoMuch.ToDo.todos
+```
+
+Then change their status with:
+
+```javascript
+SoMuch.ToDo.update(<id>,null,"completed");
+```
+
+Make sure you refresh the page afterwards to see your change take effect. 
+
+Or you can just do the next part. 
+
+### Toggling
+
+From our requirements, we need to be able toggle individual todos with their checkboxes.  We also need that top checkbox to be checked if all todos are completed.  Finally, we need to be able to click that checkbox and have all todos respond accordingly.  If that box is unchecked and we check it, then all todos should be completed.  If it's checked and we unchecked it, all todos need to active. 
+
+We're actually done all the routing at this point, so all we need to do is controller and template changes.  Add this bad boy the controller after all the other functions (don't forget a comma above). 
+
+```javascript
+toggle: function(id,status) {
+    this.application.ToDo.update(id,null,status);
+    this.application.refresh();
+}
+```
+
+Now we need to tie that to each todo's checkbox.  Add this onlick event to the todo-list:
+
+```html
+<input 
+    type="checkbox" class="toggle" 
+    onclick="SoMuch.controllers.Changes.toggle({{=todo.id}},'{{= todo.status == 'active' ? 'completed' : 'active'}}')" 
+    {{? todo.status == "completed" }}checked{{?}}
+/>
+```
+
+What we're doing here is saying
+- When that checkbox is clicked, call our controller's toggle function
+- Using the todo's id as the first argument
+- Use some straight JavaScript and send the inverse of the current status as the second argument. 
+
+Btw notice the quotes.  Using doT.js, Our goal is to produce something like 
+
+```
+    onclick="SoMuch.controllers.Changes.toggle(5,'completed')" 
+```
+
+So we have to have quotes wrapping our template commands, and since we're dealing with strings inside those commands, they need quotes too.  Since we're using double quotes in the attributes, we have to wrap with single quotes outside doT.js.  Since my editor gets confused easily, I also used single quotes inside doT.js, but you don't have to.  You can use something other than EditPlus on Win7 via VM Fusion on a Mac while you're testing on Ubuntu via Virtual Box on that same Mac.  You know, be normal and pick a faction, etc.  
+
+We also need to via and update en masse.  Modify the toggle-all checkbox like so:
+
+```html
+<input 
+    type="checkbox" id="toggle-all" 
+    {{? it.counts.completed == it.counts.total }}checked{{?}}
+    onclick="SoMuch.controllers.Changes.toggle(null,'{{= it.counts.completed == it.counts.total ? 'active' : 'completed'}}')"
+ /> 
+```
+
+Our changes:
+- If our total count is the same as the completed count then all our completed and this box should be checked
+- If clicked, call toggle, but without an id (causing and update to all) 
+- Send the status in the reverse of why the box is checked, if checked, send active.  If unchecked, send completed
+
+Hit refresh and give it a shot. 
+
+### Updating
+
+Our reuirements dictate that we can double click a todo and edit the text.  Let's do that now.
+
+We're starting with the template chnages first because it'll be easier to understand.  Heavily change the todo-list like so:
+
+```html
+<ul id="todo-list">
+    {{~it.todos :todo}}
+    <li {{? todo.status == "completed" }}class="completed"{{?}}>
+        <div class="viewing">
+            <input 
+                type="checkbox" class="toggle" 
+                onclick="SoMuch.controllers.Changes.toggle({{=todo.id}},'{{= todo.status == 'active' ? 'completed' : 'active'}}')" 
+                {{? todo.status == "completed" }}checked{{?}}
+            />
+            <label ondblclick="SoMuch.controllers.Changes.edit(this)">{{=todo.text}}</label>
+            <button class="destroy"/>
+        </div>
+        <div class="editing" style="display: none">
+            <input 
+                type="text" value="{{!todo.text}}" class='edit' 
+                onkeydown="SoMuch.controllers.Changes.update(event,{{=todo.id}})"
+                onblur="SoMuch.controllers.Changes.update(event,{{=todo.id}})"
+            />
+        </div>
+    </li>
+    {{~}}
+</ul>
+```
+
+A lot happened here. 
+- Our original listing into a div with a class of 'viewing'. We did this so it'll be easy to hide all that when we want to edit.
+- edit() on our controller is called when the label is double clicked.  This'll get things in motion.
+- There's a new div with a class of editing.  We'll be able to easily show this as we hide viewing.
+- There's a text field in editing that respond to keydown with udpate(), much like the new todo input we did earlier, it also sends the id
+- That text field comes pre loaded with the todos value and we used doT.js encoding command (!)
+- We'll also respond to that text field losing focus (onblur) and call update() as well 
+
+With all that, add these two functions to our controller:
+
+```javascript
+edit: function(label) {
+    $(label).parents("li").find(".viewing").hide();
+    $(label).parents("li").find(".editing").show();
+    $(label).parents("li").addClass("editing");
+},
+update: function(event,id) {
+    if((event.keyCode == 13 || event.keyCode == null) && $(event.target).val().length) {
+        this.application.ToDo.update(id,$(event.target).val());
+        this.application.refresh();
+    }
+}
+```
+
+Pulling everything together:
+- When the label is double clicked, edit() then
+  - Goes up to the label's list item and tell the viewing div to hide
+  - Goes up to the label's list item and tell the editing div to show
+  - Goes up to the label's list item and adds the editing class to it
+- When there's keys hit with that text field
+  - If the keyCode is 13 (enter key) or null (onblur event) and we have something to update with (length)
+  - Update using the id sent and the text of whatever trigger the event
+  - Refresh the current route
+
+If you think the class add on the edit() function is a little weird, it's because all this is stolen from Ember.js and that class was used to demonstrate attribute binding.  I'm not sure I would have done all the css and such that way if using doTRoute.js as a base, but hey, if the only weird thing from stealing a completely different frameworks example is an addClass call, we're doing just fine. 
+
+See if you're doing just fine.  Refresh in your browser and see if that functionality works. 
+
+### Deleting
+
+Ok, we're almost done. First we need to be able to click the little x next to a todo and delete it.
+
+Add this bad boys to your controller:
+
+```javascript
+destroy: function(id) {
+    this.application.ToDo.destroy(id);
+    this.application.refresh();
+}
+```
+
+And then modifythe list item in todo-list
+
+```html
+<button class="destroy" onclick="SoMuch.controllers.Changes.destroy({{=todo.id}})" />
+```
+
+Clicking that button calls destroy() on our controller with the id, which we then call destroy on the API with the id.
+
+Refresh and try.  
+ 
+### Clearing
+
+Last one, even easier.
+
+Controller:
+
+```javascript
+purge: function() {
+    this.application.ToDo.purge();
+    this.application.refresh();
+}
+```
+
+Template:
+
+```html
+<button id="clear-completed" onclick="SoMuch.controllers.Changes.purge()" >
+```
+
+Click the button, call controller purge() which calls API purge() and done. 
+
+Refresh and try.  If it works, you're done!
 
 ## Conclusion
 
-Feel free to compare it to the one I made at [So Much ToDo](http://gaf3.github.io/dotroute/lessons/so-much-todo) if you haven't already.
+Well, congrats.  You've just completed you're first smei-useful doTRoute.js application!  Feel free to compare it to the one I made at [So Much ToDo](http://gaf3.github.io/dotroute/lessons/so-much-todo) if you haven't already.
 
+You might want to compare with the same at [Ember.js](http://guides.emberjs.com/v1.10.0/getting-started/).  
 
+If you do either tutorial, you should be able to answer these questions:
+- How quick was I able to complete the task?
+- How well do I udnerstand what's going on?
+- How many new concepts did I have to learn?
+- Would I want to dive into the code again?
+- Would I be able to explain this others?
+- How confident am I in being able to estimate a similar project?
+- Did I have fun?  Would I do this if I wasn't paid?
+- What's that smell and where are my pants?
