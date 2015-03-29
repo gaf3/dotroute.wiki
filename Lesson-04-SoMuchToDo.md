@@ -102,7 +102,7 @@ This'll serve as a good starting point for what we want everything to look like.
 
 ### API
 
-doTRoute.js is for when most of the work is done via an API, typically RESTful and you need to just make the pretty.  So looking at the functional requirements, we'll need an API that:
+doTRoute.js is for when most of the work is done via an API, typically RESTful, and you need to just make the pretty.  So looking at the functional requirements, we'll need an API that:
 
 1. Return list of todos - all, active, and completed
 2. Gives a count of todos - all, active, and completed
@@ -111,8 +111,7 @@ doTRoute.js is for when most of the work is done via an API, typically RESTful a
 5. Allows all todos to be updated, at least status
 6. Allows a todo to be deleted
 7. Allows all completed todos to be deleted
-8. Gives a count of todos
-9. All this is saved using browser local storage
+8. All this is saved using browser local storage
 
 Since the writing of such an API is beyond the scope of this lesson, I just whipped it up.  Grab [todo.api.js](http://gaf3.github.io/dotroute/lessons/so-much-todo/js/todo.api.js) and throw it in the so-much-todo/js directory.
 
