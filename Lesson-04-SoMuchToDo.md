@@ -119,7 +119,7 @@ Since the writing of such an API is beyond the scope of this lesson, I just whip
 
 #### What it does
 
-There's a lot in there, but we're only using some of the functionality. First a todo has the following properties:
+There's a lot in there, but we're only using some of the functionality externally. First a todo has the following properties:
 - id - How to identify a todo, ie 5
 - text - The text of the todo, "Get it done", etc.
 - status - Whether the todo is "complete" or "incomplete"
@@ -224,6 +224,8 @@ TodosApp = new DoTRoute.Application();
 TodosApp.template("Todos",$.ajax({url: "todos.html", async: false}).responseText);
 TodosApp.route("home","/","Todos");
 ```
+
+We're just creating the application, using ajax to turn our one template file into a string, and then registering a route that renders that template. 
 
 ## Conclusion
 
