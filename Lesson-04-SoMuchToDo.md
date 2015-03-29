@@ -23,7 +23,7 @@ The ToDo is a simple app that lists our what you need to do. Here the ToDo spec 
 
 ## Codin'
 
-As with the other lessons, if you don't feel the awesome power that is the light of codin' today, I've already set one up.  Give it a gander at [So Much ToDo](http://gaf3.github.io/dotroute/lessons/so-much-todo).
+As with the other lessons, if you don't feel the AWESOME POWER that is codin', I've already set one up.  Give it a gander at [So Much ToDo](http://gaf3.github.io/dotroute/lessons/so-much-todo).
 
 ### Setup
 
@@ -33,7 +33,7 @@ Then grab [jQuery](http://jquery.com/) and [doT.js](http://olado.github.io/doT/)
 
 Then grab doTRoute.js from the repo [here](https://github.com/gaf3/dotroute/blob/master/src/doTRoute.js), and place it in so-much-todo/js. 
 
-Finally, grab the Ember files [style.css](http://emberjs.com.s3.amazonaws.com/getting-started/style.css) and [bg.png](http://emberjs.com.s3.amazonaws.com/getting-started/bg.png) place them in the so-much-todo directory. 
+Next, grab the Ember files [style.css](http://gaf3.github.io/dotroute/lessons/so-much-todo/style.css) and [bg.png](http://gaf3.github.io/dotroute/lessons/so-much-todo/bg.png) place them in the so-much-todo directory. 
 
 Finally create an index.html file in so-much-todo, which is basically stolen and "augmented" from Ember.js's site:
 
