@@ -120,7 +120,7 @@ In the API, a todo has the following properties:
 - text - The text of the todo, "Get it done", etc.
 - status - Whether the todo is "completed" or "active"
 
-And these are the functions we'll be using fomr the API:
+These are the functions we'll be using fomr the API:
 - load() - Loads todos from local storage (there's save() too but it's called automatically when needed)
 - list(status) - Returns array of todos matching status, or all if status is false
 - count() - Returns object of counts, including completed, active, and total
@@ -133,7 +133,9 @@ Of course, I don't want to give you shite code, so I wrote unit tests verify the
 
 ### Templating
 
-You can always start wherever with these things, but I'm feeling all templatey at the moment.  We're just going to use one because we really only have one view and I'm a proponent of only doing what you need to do to achieve success.  Rip out everything in index.html's body tag and throw into a file called listing.html in the so-much-todo directory.  It should look like this:
+You can always start wherever with these things, but I'm feeling all templatey at the moment.  We're just going to use s single template because we really only have one view and I'm a proponent of only doing what you need to do to achieve success.  
+
+Rip out everything in index.html's body tag and throw into a file called listing.html in the so-much-todo directory.  It should look like this:
 
 ```html
 <section id="todoapp">
