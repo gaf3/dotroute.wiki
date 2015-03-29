@@ -135,10 +135,98 @@ And here's the API functions we care about
 
 Of course, I don't want to give you bum code, so I wrote unittests verify these and all the internal functions.  You can give it a shot [here](http://gaf3.github.io/dotroute/lessons/so-much-todo/test/) and see the tests themselves [here](http://gaf3.github.io/dotroute/lessons/so-much-todo/test/test_todo.api.js).
 
+### Templating
+
+You can always start wherever with these things, but I'm feeling templates at the moment.  We need to take that static mock up, split it up into useful parts, and breathe some life into them with some doT.js action. 
+
+Since we really only have one page, we really only need one template.  This time, let's put our templates in separate files.
+
+Every time we add a todo, update, whatevs, we'll need to refresh all the todos we're looking at.  So that list of todos is our only template. So rip out all this form the index.html body tag:
+
+```html
+<section id="todoapp">
+  <header id="header">
+    <h1>todos</h1>
+    <input type="text" id="new-todo" placeholder="What needs to be done?" />
+  </header>
+
+  <section id="main">
+    <ul id="todo-list">
+      <li class="completed">
+        <input type="checkbox" class="toggle">
+        <label>Learn doTRoute.js</label><button class="destroy"></button>
+      </li>
+      <li>
+        <input type="checkbox" class="toggle">
+        <label>...</label><button class="destroy"></button>
+      </li>
+      <li>
+        <input type="checkbox" class="toggle">
+        <label>Productivity!</label><button class="destroy"></button>
+      </li>
+    </ul>
+
+    <input type="checkbox" id="toggle-all">
+  </section>
+
+  <footer id="footer">
+    <span id="todo-count">
+      <strong>2</strong> todos left
+    </span>
+    <ul id="filters">
+      <li>
+        <a href="all" class="selected">All</a>
+      </li>
+      <li>
+        <a href="active">Active</a>
+      </li>
+      <li>
+        <a href="completed">Completed</a>
+      </li>
+    </ul>
+
+    <button id="clear-completed">
+      Clear completed (1)
+    </button>
+  </footer>
+</section>
+
+<footer id="info">
+  <p>Double-click to edit a todo</p>
+</footer>
+```
+
+and put in a separate file called todos.html in the so-much-todo directory. 
+
+Then add all the required JavaScript, including a yet created so-much-todo.js, to index.html so it looks like this:
+
+```html
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>So Much ToDo!</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="js/jquery.js"></script>
+        <script src="js/doT.js"></script>
+        <script src="js/doTRoute.js"></script>
+        <script src="js/so-much-todo.js"></script>
+    </head>
+    <body>
+    </body>
+</html>
+```
+
+Ok, putting Humpty Dumpty bad together again.  In our app, all we need to do is load up our new template and create a route that renders it.  Here's how in so-much-todo.js:
+
+```javascript
+TodosApp = new DoTRoute.Application();
+
+TodosApp.template("Todos",$.ajax({url: "todos.html", async: false}).responseText);
+TodosApp.route("home","/","Todos");
+```
+
 ## Conclusion
 
-Feel free to compare it to the one I made at [In And Out](http://gaf3.github.io/dotroute/lessons/in-and-out) if you haven't already.
+Feel free to compare it to the one I made at [So Much ToDo](http://gaf3.github.io/dotroute/lessons/so-much-todo) if you haven't already.
 
-So this ends the tool box lessons, lessons for showing you what it can do.  Subsequent lessons will be more cookbook based, i.e. if you want to do this, here's how. 
 
-And enough of this drab looking bullcrap.  Let's do something pretty. 
