@@ -611,18 +611,20 @@ Well, congrats.  You've just completed you're first semi-useful doTRoute.js appl
 You might want to compare with the same at [Ember.js](http://guides.emberjs.com/v1.10.0/getting-started/).  
 
 With either tutorial, you should be able to answer these questions:
-- How quick was I able to complete the task?
-- How well do I udnerstand what's going on?
+- How quickly was I able to complete the task?
+- How well do I understand what's going on?
 - How many new concepts did I have to learn?
-- Would I want to dive into the code again?
-- Would I be able to explain this others?
+- Would I want to dive into this code again?
+- Would I be able to explain this code others?
 - How confident am I in being able to estimate a similar project?
 - Did I have fun?  Would I do this if I wasn't paid?
 - What is that smell and where are my pants?
 
-Keep in mind this isn't a completely fair comparision.  First, Ember.js uses it's data lib, and we used our Todo API.  Second, Ember.js is responding to all sorts of events with data binding and we're just responding to a few. 
+Keep in mind this isn't a completely fair comparision.  First, Ember.js uses its data lib, and we used our Todo API.  Second, Ember.js is responding to all sorts of events with data binding and doTRoute.js just responding to a few. 
 
-You should notice that there's a lot less code with doTRoute.js, and yes doTRoute.js is doing less.  That was my goal.  I wasn't see a need for the all the event handling to justify the code cost of data binding.  Plus, there was already a lot perfectly well functioning code out there so I didn't need to do much in doTRoute.js.
+You should notice that there's a lot less code with doTRoute.js.  That was my goal.  I wasn't seeing a need for all the event handling to justify the code cost of data binding.  When the business logic is server side, the client side has bundle events, lots of data going back and forth in bulk. 
+
+You should also notice doTRoute.js isn't doing a whole lot.  Also my goal. I saw there was already a lot perfectly well functioning code out there so I didn't need to do much in doTRoute.js.  I'd rather use someone else's hard work then create yet another way of doing something long sovled. 
 
 But as said before.  Use what works for you.  It's your butt on the line, not mine.  
 
