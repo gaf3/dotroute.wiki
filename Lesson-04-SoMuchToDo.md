@@ -759,7 +759,7 @@ Keep in mind this isn't a completely fair comparision.  First, Ember.js uses its
 
 You should notice that there's a lot less code with doTRoute.js.  That was my goal.  I wasn't seeing a need for all the event handling to justify the code cost of data binding.  When the business logic is server side, the client side has bundle events, lots of data going back and forth in bulk. 
 
-You should also notice doTRoute.js isn't doing a whole lot.  Also my goal. I saw there was already a lot perfectly well functioning code out there so I didn't need to do much in doTRoute.js.  I'd rather use someone else's hard work than create yet another way of doing something long ago sovled. 
+You should also notice doTRoute.js isn't doing a whole lot.  Also my goal. I saw there was already a lot perfectly well functioning code out there so I didn't need to do much in doTRoute.js.  I'd rather use someone else's hard work than create yet another way of doing something long ago well solved. 
 
 But as said before.  Use what works for you.  It's your butt on the line, not mine.  
 
