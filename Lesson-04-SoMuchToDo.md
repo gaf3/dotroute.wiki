@@ -120,7 +120,7 @@ In the API, a todo has the following properties:
 - text - The text of the todo, "Get it done", etc.
 - status - Whether the todo is "completed" or "active"
 
-These are the functions we'll be using fomr the API:
+These are the functions we'll be using from the API:
 - load() - Loads todos from local storage (there's save() too but it's called automatically when needed)
 - list(status) - Returns array of todos matching status, or all if status is false
 - count() - Returns object of counts, including completed, active, and total
@@ -133,7 +133,7 @@ Of course, I don't want to give you shite code, so I wrote unit tests verify the
 
 ### Templating
 
-You can always start wherever with these things, but I'm feeling all templatey at the moment.  We're just going to use s single template because we really only have one view and I'm a proponent of only doing what you need to do to achieve success.  
+You can always start wherever with these things, but I'm feeling all templatey at the moment.  We're just going to use a single template because we really only have one view and I'm a proponent of only doing what you need to do to achieve success.  
 
 Rip out everything in index.html's body tag and throw into a file called listing.html in the so-much-todo directory.  It should look like this:
 
@@ -228,18 +228,18 @@ SoMuch.route("all","/","Listing");
 
 Here's what we're doing:
 - Creating an application named SoMuch
-- Creating an API (from todo.apijs) to interact with todos and making it part of SoMuch
+- Creating an API (from todo.api.js) to interact with todos and making it part of SoMuch
 - Loading our saved todos from local storage (which don't exist yet, but will)
-- Using ajax to load our listing template, and compile and register it
+- Using ajax to load our listing template into our app's templates
 - Creating a route that simply displays that template
 
-Refresh index.html in your brower to make sure it still works.  Should look the same with less indenting. 
+Refresh index.html in your brower to make sure it still works.  Should look the same in the browser, with the source having less indenting. 
 
 ### Creating
 
-For doing stuff, let's tackle creating first.  From our requirements, we need to be able to type a new todo in that input text field, hit return and have it create a new todo. 
+For doing stuff, let's tackle creating first.  From our requirements, we need to be able to type a new todo in the top input text field, hit return and have it create a new todo. 
 
-To do this, we need to listen for when keys are pressed on that input.  We'll do that with a controller.  Here it is added to so-much-todo.js:
+To do this, we need to respond when keys are pressed on that input.  We'll do that with a controller.  Here it is added to so-much-todo.js:
 
 ```javascript
 SoMuch = new DoTRoute.Application();
@@ -263,7 +263,10 @@ SoMuch.route("all","/","Listing");
 Now modify the text input (note the id) in the listing.html template:
 
 ```html
-<input type="text" id="new-todo" placeholder="What needs to be done?" onkeydown="SoMuch.controllers.Changes.create(event)" />
+<input 
+    type="text" id="new-todo" placeholder="What needs to be done?" 
+    onkeydown="SoMuch.controllers.Changes.create(event)" 
+/>
 ```
 
 How's how they work together.
