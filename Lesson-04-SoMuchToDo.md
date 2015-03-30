@@ -8,7 +8,7 @@ We're going to create Ember.js's ToDo example in doTRoute.js.  Seriously, I ain'
 
 ## Functional Spec
 
-The ToDo is a simple app that lists our what you need to do. Here the ToDo spec from the Ember site with some moedifications to keep the active, completed language consistent (I'm a wicked fascist about specs like that)
+The ToDo is a simple app that lists our what you need to do. Here the ToDo spec from the Ember site with some modifications to keep the active, completed language consistent (I'm a wicked fascist about specs like that)
 
 1. It displays a list of todos for a user to see. This list will grow and shrink as the user adds and removes todos.
 2. It accepts text in an input for entry of new todos. Hitting the enter key creates the new item and displays it in the list below.
