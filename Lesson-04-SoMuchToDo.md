@@ -417,7 +417,7 @@ Now we're:
   - Conditionally setting the selected class using our app's at() function by specifying the route name and parameter value
   - Showing a count of completed todos on the clear-completed button
 
-Refresh your index page.  Remeber those few you added before?  You should see them now.  The counts should be real too.  Finally, clicking All, Active, and Completed should change what is listed.
+Refresh your index page.  Remeber those few you added before?  You should see them now.  The counts should be real too.  Plus clicking All, Active, and Completed should change what is listed.
 
 If you're really itching to change the status, use the console to look at the id's of your todos with:
 
@@ -469,7 +469,9 @@ Btw notice the quotes.  Using doT.js, Our goal is to produce something like
     onclick="SoMuch.controllers.Changes.toggle(5,'completed')" 
 ```
 
-So we have to have quotes wrapping our template commands, and since we're dealing with strings inside those commands, they need quotes too.  Since we're using double quotes in the attributes, we have to wrap with single quotes outside doT.js.  Since my editor gets confused easily, I also used single quotes inside doT.js, but you don't have to.  You can use something other than EditPlus on Win7 via VM Fusion on a Mac while you're testing on Ubuntu via Virtual Box on that same Mac.  You know, be normal and pick a faction, etc.  
+So we have to have quotes wrapping our template command for the status, and since we're dealing with strings inside those commands, they need quotes too.  Since we're using double quotes when setting the onclick attribute, we have to wrap with single quotes outside doT.js.  
+
+Also since my editor gets confused easily, I also used single quotes inside doT.js, but you don't have to.  You can use something other than EditPlus on Win7 via VM Fusion on a Mac while you're testing on Ubuntu via Virtual Box on that same Mac.  You know, be normal and pick a faction/OS, etc.  
 
 We also need to via and update en masse.  Modify the toggle-all checkbox like so:
 
@@ -482,8 +484,8 @@ We also need to via and update en masse.  Modify the toggle-all checkbox like so
 ```
 
 Our changes:
-- If our total count is the same as the completed count then all our completed and this box should be checked
-- If clicked, call toggle, but without an id (causing and update to all) 
+- If our total count is the same as the completed count then all are completed and this box should be checked
+- If clicked, call toggle, but without an id (causing an update to all) 
 - Send the status in the reverse of why the box is checked, if checked, send active.  If unchecked, send completed
 
 Hit refresh and give it a shot. 
