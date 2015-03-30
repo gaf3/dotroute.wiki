@@ -437,7 +437,7 @@ Or you can just do the next part.
 
 ### Toggling
 
-From our requirements, we need to be able toggle individual todos with their checkboxes.  We also need that top checkbox to be checked if all todos are completed.  Finally, we need to be able to click that checkbox and have all todos respond accordingly.  If that box is unchecked and we check it, then all todos should be completed.  If it's checked and we unchecked it, all todos need to active. 
+From our requirements, we need to be able toggle individual todos with their checkboxes.  We also need that top checkbox to be checked if all todos are completed.  Finally, we need to be able to click that checkbox and have all todos respond accordingly.  If that box is unchecked and we check it, then all todos should be completed.  If it's checked and we unchecked it, all todos need to  be active. 
 
 We're actually done all the routing at this point, so all we need to do is controller and template changes.  Add this bad boy the controller after all the other functions (don't forget a comma above). 
 
