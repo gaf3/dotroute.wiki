@@ -494,7 +494,7 @@ Hit refresh and give it a shot.
 
 Our requirements dictate that we can double click a todo and edit the text.  Let's do that now.
 
-We're starting with the template chnages first because it'll be easier to understand.  Heavily change the todo-list like so:
+We're starting with the template changes first because it'll be easier to understand.  Heavily change the todo-list like so:
 
 ```html
 <ul id="todo-list">
@@ -526,7 +526,7 @@ A lot happened here.
 - There's a new div with a class of editing.  We'll be able to easily show this as we hide viewing.
 - edit() on our controller is called when the label is double clicked.  This'll get things in motion in switching what's shown/hidden.
 - There's a text field that comes pre loaded with the todos value and we used doT.js encoding command (!)
-- That text field responds to keydown with udpate(), much like the new todo input we did earlier, it also sends the id
+- That text field responds to keydown with udpate(), much like the new todo input we did earlier, though this also sends the id (needed for updating)
 - We'll also respond to that text field losing focus (onblur) and call update() as well 
 
 After that, add these two functions to our controller:
@@ -546,10 +546,10 @@ update: function(event,id) {
 ```
 
 Pulling everything together:
-- When the label is double clicked, edit() then
+- When the label is double clicked, the edit() function then
   - Goes up to the label's list item and tell the viewing div to hide and editing div to show
   - Goes up to the label's list item and adds the editing class to it
-- When there's keys hit with that text field
+- When keys go down within that text field
   - If the keyCode is 13 (enter key) or null (onblur event) and we have something to update with (length)
     - Update using the id sent and the text of whatever trigger the event
     - Refresh the current route
