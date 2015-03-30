@@ -604,6 +604,141 @@ Click the button, call controller purge() which calls API purge() and done.
 
 Refresh and try.  If it works, you're done!
 
+### Epilogue
+
+Just to double check, your listing.html should look like this:
+
+```html
+<section id="todoapp">
+    <header id="header">
+        <h1>todos</h1>
+        <input 
+            type="text" id="new-todo" placeholder="What needs to be done?" 
+            onkeydown="SoMuch.controllers.Changes.create(event)" 
+        />
+    </header>
+    <section id="main">
+        <ul id="todo-list">
+            {{~it.todos :todo}}
+            <li {{? todo.status == "completed" }}class="completed"{{?}}>
+                <div class="viewing">
+                    <input 
+                        type="checkbox" class="toggle" 
+                        onclick="SoMuch.controllers.Changes.toggle({{=todo.id}},'{{= todo.status == 'active' ? 'completed' : 'active'}}')" 
+                        {{? todo.status == "completed" }}checked{{?}}
+                    />
+                    <label ondblclick="SoMuch.controllers.Changes.edit(this)">{{=todo.text}}</label>
+                    <button class="destroy" onclick="SoMuch.controllers.Changes.destroy({{=todo.id}})" />
+                </div>
+                <div class="editing" style="display: none">
+                    <input 
+                        type="text" value="{{!todo.text}}" class='edit' 
+                        onkeydown="SoMuch.controllers.Changes.update(event,{{=todo.id}})"
+                        onblur="SoMuch.controllers.Changes.update(event,{{=todo.id}})"
+                    />
+                </div>
+            </li>
+            {{~}}
+        </ul>
+        <input 
+            type="checkbox" id="toggle-all" 
+            {{? it.counts.completed == it.counts.total }}checked{{?}}
+            onclick="SoMuch.controllers.Changes.toggle(null,'{{= it.counts.completed == it.counts.total ? 'active' : 'completed'}}')"
+         /> 
+    </section>
+    <footer id="footer">
+        <span id="todo-count">
+            <strong>{{=it.counts.active}}</strong> todo{{?it.counts.active > 1}}s{{?}} left
+        </span>
+        <ul id="filters">
+            <li>
+                <a 
+                    href="{{=SoMuch.link('all')}}" 
+                    {{?SoMuch.at('all')}}class="selected"{{?}}
+                >All</a>
+            </li>
+            <li>
+                <a 
+                    href="{{=SoMuch.link('some','active')}}" 
+                    {{?SoMuch.at('some','active')}}class="selected"{{?}}
+                >Active</a>
+            </li>
+            <li>
+                <a 
+                    href="{{=SoMuch.link('some','completed')}}" 
+                    {{?SoMuch.at('some','completed')}}class="selected"{{?}}
+                >Completed</a>
+            </li>
+        </ul>
+        <button id="clear-completed" onclick="SoMuch.controllers.Changes.purge()" >
+            Clear completed ({{=it.counts.completed}})
+        </button>
+    </footer>
+</section>
+<footer id="info">
+    <p>Double-click to edit a todo</p>
+</footer>
+```
+
+And your so-much-todo/js/so-much-todo.js should look like this:
+
+```javascript
+SoMuch = new DoTRoute.Application();
+SoMuch.ToDo = new todoAPI();
+SoMuch.ToDo.load();
+
+SoMuch.controller("Changes",null,{
+    create: function(event) {
+        if(event.keyCode == 13 && $(event.target).val().length) {
+            this.application.ToDo.create($(event.target).val());
+            this.application.refresh();
+        }
+    },
+    all: function() {
+        this.it = {
+            todos: this.application.ToDo.list(),
+            counts: this.application.ToDo.counts()
+        };
+        this.application.render(this.it);
+    },
+    some: function() {
+        this.it = {
+            todos: this.application.ToDo.list(this.application.current.path.status),
+            counts: this.application.ToDo.counts()
+        };
+        this.application.render(this.it);
+    },
+    toggle: function(id,status) {
+        this.application.ToDo.update(id,null,status);
+        this.application.refresh();
+    },
+    edit: function(label) {
+        $(label).parents("li").find(".viewing").hide();
+        $(label).parents("li").find(".editing").show();
+        $(label).parents("li").addClass("editing");
+    },
+    update: function(event,id) {
+        if((event.keyCode == null || event.keyCode == 13) && $(event.target).val().length) {
+            this.application.ToDo.update(id,$(event.target).val());
+            this.application.refresh();
+        }
+    },
+    destroy: function(id) {
+        this.application.ToDo.destroy(id);
+        this.application.refresh();
+    },
+    purge: function() {
+        this.application.ToDo.purge();
+        this.application.refresh();
+    }
+});
+
+SoMuch.template("Listing",$.ajax({url: "listing.html", async: false}).responseText);
+
+SoMuch.route("all","/","Listing","Changes","all");
+SoMuch.route("some","/{status:^(active|completed)$}/","Listing","Changes","some");
+```
+
 ## Conclusion
 
 Well, congrats.  You've just completed you're first semi-useful doTRoute.js application!  Feel free to compare it to the one I made at [So Much ToDo](http://gaf3.github.io/dotroute/lessons/so-much-todo) if you haven't already.
