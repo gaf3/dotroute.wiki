@@ -597,7 +597,7 @@ purge: function() {
 Template:
 
 ```html
-<button id="clear-completed" onclick="SoMuch.controllers.Changes.purge()" >
+<button id="clear-completed" onclick="SoMuch.controllers.Changes.purge()">
 ```
 
 Click the button, call controller purge() which calls API purge() and done. 
