@@ -562,7 +562,7 @@ See if you're doing pretty darn good.  Refresh in your browser and see if that f
 
 Ok, we're almost done. First we need to be able to click the little x next to a todo and delete it.
 
-Add this bad boys to your controller:
+Add this bad boy to your controller:
 
 ```javascript
 destroy: function(id) {
@@ -606,7 +606,7 @@ Refresh and try.  If it works, you're done!
 
 ## Conclusion
 
-Well, congrats.  You've just completed you're first smei-useful doTRoute.js application!  Feel free to compare it to the one I made at [So Much ToDo](http://gaf3.github.io/dotroute/lessons/so-much-todo) if you haven't already.
+Well, congrats.  You've just completed you're first semi-useful doTRoute.js application!  Feel free to compare it to the one I made at [So Much ToDo](http://gaf3.github.io/dotroute/lessons/so-much-todo) if you haven't already.
 
 You might want to compare with the same at [Ember.js](http://guides.emberjs.com/v1.10.0/getting-started/).  
 
@@ -618,4 +618,12 @@ With either tutorial, you should be able to answer these questions:
 - Would I be able to explain this others?
 - How confident am I in being able to estimate a similar project?
 - Did I have fun?  Would I do this if I wasn't paid?
-- What's that smell and where are my pants?
+- What is that smell and where are my pants?
+
+Keep in mind this isn't a completely fair comparision.  First, Ember.js uses it's data lib, and we used our Todo API.  Second, Ember.js is responding to all sorts of events with data binding and we're just responding to a few. 
+
+You should notice that there's a lot less code with doTRoute.js, and yes doTRoute.js is doing less.  That was my goal.  I wasn't see a need for the all the event handling to justify the code cost of data binding.  Plus, there was already a lot perfectly well functioning code out there so I didn't need to do much in doTRoute.js.
+
+But as said before.  Use what works for you.  It's your butt on the line, not mine.  
+
+Make sure you have pants. 
