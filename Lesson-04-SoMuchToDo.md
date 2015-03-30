@@ -384,22 +384,13 @@ Then modify the footer:
     </span>
     <ul id="filters">
         <li>
-            <a 
-                href="{{=SoMuch.link('all')}}" 
-                {{? SoMuch.current.route.name == "all"}}class="selected"{{?}}
-            >All</a>
+            <a href="{{=SoMuch.link('all')}}" {{?SoMuch.at('all')}}class="selected"{{?}}>All</a>
         </li>
         <li>
-            <a 
-                href="{{=SoMuch.link('some','active')}}" 
-                {{? SoMuch.current.route.name == "some" && SoMuch.current.path.status == "active" }}class="selected"{{?}}
-            >Active</a>
+            <a href="{{=SoMuch.link('some','active')}}" {{?SoMuch.at('some','active')}}class="selected"{{?}}>Active</a>
         </li>
         <li>
-            <a 
-                href="{{=SoMuch.link('some','completed')}}" 
-                {{? SoMuch.current.route.name == "some" && SoMuch.current.path.status == "completed" }}class="selected"{{?}}
-            >Completed</a>
+            <a href="{{=SoMuch.link('some','completed')}}" {{?SoMuch.at('some','completed')}}class="selected"{{?}}>Completed</a>
         </li>
     </ul>
     <button id="clear-completed" onclick="SoMuch.controllers.Changes.purge()" >
@@ -411,7 +402,7 @@ Then modify the footer:
 Now we're:
   - Showing a count of active todos, and gets singulars and plurals right
   - Linking using our app's link() function by specifying the route name and parameter value
-  - Conditionally applying a class based on the current route and parameter value
+  - Conditionally setting the selected calss using our app's at() function by specifying the route name and parameter value
   - Showing a count of completed todos on the clear-completed button
 
 Refresh your index page.  Remeber those few you added before?  You should see them now.  The counts should be real too.  Finally, clicking All, Active, and Completed should change what is listed.

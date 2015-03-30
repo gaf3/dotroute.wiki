@@ -88,10 +88,11 @@ Registers a route, which maps patterns against a hash and calls functions.
 
 See [Routes](https://github.com/gaf3/dotroute/wiki/Routes) for usage.
 
-## link(route) 
+## link(route,[arguments]) 
 
 Generates a link to a route, including wildcard and/or parameter values
 - route - The name of a registered route or an actual route object to link to.  Typically just the name. 
+- arguments - Multiple extra arguments to set for non exact matches, parameters, regexes, etc. 
 
 Note:If you send it a string for the route and that string isn't the name of a registered route, it'll throw an exeception.
 
@@ -161,10 +162,11 @@ Which'll generate:
 <a href="#/that/7/edit/">Edit Full #7</a>
 ```
 
-## go(route) 
+## go(route,[arguments]) 
 
 Jumps to a route, including wildcard and/or parameter values. Does this by calling link() and setting the location hash. 
 - route - The name of a registered route or an actual route object to link to.  Typically just the name. 
+- arguments - Multiple extra arguments to set for non exact matches, parameters, regexes, etc. 
 
 If you send it a string starting with "#/" for the route, it'll just use that to set the hash and not even check routes. 
 
@@ -226,6 +228,83 @@ Which'll generate (because this is actually a template):
 
 ```html
 <button OnClick="#/that/7/edit/">Edit Full #7</button>
+```
+
+## at(route,[arguments]) 
+
+Determines if at a route, including wildcard and/or parameter values. Does this by checking the curret route and matching arguments to current paths. 
+- route - The name of a registered route or an actual route object to link to.  Typically just the name. 
+- arguments - Multiple extra arguments to check for non exact matches, parameters, regexes, etc. 
+
+It'll only check the arguments if you send them.  To check later arguments while skipping earlier, jsut set earlier to null. 
+
+### Examples
+
+```javascript
+MyApp = new DoTRoute.Application();
+
+MyApp.route("base","/");
+MyApp.at("base") // False
+MyApp.go("base");
+MyApp.at("base") // True
+
+MyApp.route("full","/that/{id:^\\d+$}/{:^\\w+$:i}/");
+MyApp.go("full",5,"edit");
+MyApp.at("full") // True
+MyApp.at("full",4) // False
+MyApp.at("full",5) // True
+MyApp.at("full",5,"edit") // True
+MyApp.at("full",null,"edit") // True
+```
+
+Obivously, these make more sense templates than in code.  Here's how you use these in a template with some special classes for active links:
+
+```html
+<a href="{{= MyApp.link('base'); }}" {{?MyApp.at('base')}}class="active"{{?}}>Base</a>
+<a href="{{= MyApp.link('fun/times')); }}" {{?MyApp.at('fun/times')}}class="active"{{?}}>Fun Times</a>
+<a href="{{= MyApp.link('where','Home'); }}" {{?MyApp.at('where','Home')}}class="active"{{?}}>I'm Home</a>
+<a href="{{= MyApp.link('specific',5); }}" {{?MyApp.at('specific',5)}}class="active"{{?}}>Specific #5</a>
+<a href="{{= MyApp.link("full",5,"edit"); }}" {{?MyApp.at('full',5,"edit")}}class="active"{{?}}>Edit Full #5</a>
+```
+
+Which'll generate while at "#/":
+
+```html
+<a href="#/" class="active">Base</a>
+<a href=""#/fun/times/">Fun Times</a>
+<a href="#/where/Home">I'm Home</a>
+<a href="#/this/5">Specific #5</a>
+<a href="#/that/5/edit/">Edit Full #5</a>
+```
+
+And will generate while at "#/that/5/edit":
+
+```html
+<a href="#/">Base</a>
+<a href=""#/fun/times/">Fun Times</a>
+<a href="#/where/Home">I'm Home</a>
+<a href="#/this/5">Specific #5</a>
+<a href="#/that/5/edit/" class="active">Edit Full #5</a>
+```
+
+You can also use what's in the path as arguments to your links.  Say you're at "#/specific/7" and want to create that edit link with active.
+
+Here's the template:
+
+```html
+<a 
+  href="{{= MyApp.link('full',MyApp.current.path.id,'edit'); }}" 
+  {{?MyApp.at('full',MyApp.current.path.id,'edit')}}class="active"{{?}}
+>Edit Full #{{=MyApp.current.path.id}}</a>
+```
+
+Which'll generate:
+
+```html
+<a 
+  href="#/that/7/edit/"
+  class="active"
+>Edit Full #7</a>
 ```
 
 ## render(it,template,target,pane) 
