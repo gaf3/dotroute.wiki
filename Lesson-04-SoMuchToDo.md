@@ -577,7 +577,7 @@ And then modify the list item in todo-list
 <button class="destroy" onclick="SoMuch.controllers.Changes.destroy({{=todo.id}})" />
 ```
 
-Clicking that button calls destroy() on our controller with the id, which we then call destroy on the API with the id.
+Clicking that button calls destroy(id) on our controller, which then calls destroy(id) on the API.
 
 Refresh and try.  
  
